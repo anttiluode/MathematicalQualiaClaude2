@@ -1,0 +1,65 @@
+Experiment 2a, large vocabulary   *** DRY RUN: lap turns SHUFFLED ***
+  Qwen3-1.7B: 3969 words with a frequency; held-out labelled: mental 58, concrete 207, non-mental abstract 258
+  SmolLM2-1.7B: 3917 words with a frequency; held-out labelled: mental 85, concrete 189, non-mental abstract 277
+  OLMo-2-1B: 3969 words with a frequency; held-out labelled: mental 58, concrete 207, non-mental abstract 258
+
+P13 mental vs concrete nouns and P14 mental vs non-mental abstract nouns (held-out words):
+  per-word middle-window lap turn; regression on group + Zipf frequency + unembedding norm
+  + half-lens reliability + lens gain, SD units, bootstrap 95% interval. Pass: interval above 0
+  in at least two of the three families.
+  P13 Qwen3-1.7B     mental vs concrete   +0.35 SD [+0.07, +0.69]  raw AUC 0.58  pass
+  P14 Qwen3-1.7B     mental vs abstract   +0.25 SD [-0.03, +0.55]  raw AUC 0.56  no
+  P13 SmolLM2-1.7B   mental vs concrete   +0.13 SD [-0.13, +0.38]  raw AUC 0.53  no
+  P14 SmolLM2-1.7B   mental vs abstract   +0.02 SD [-0.21, +0.28]  raw AUC 0.52  no
+  P13 OLMo-2-1B      mental vs concrete   -0.05 SD [-0.38, +0.26]  raw AUC 0.49  no
+  P14 OLMo-2-1B      mental vs abstract   +0.08 SD [-0.25, +0.36]  raw AUC 0.52  no
+  P13 DOES NOT HOLD (1 of 3)
+  P14 DOES NOT HOLD (0 of 3)
+
+P15 do the models agree on WHICH words turn? Spearman correlation of residual lap turns
+  (frequency, norm, reliability, gain regressed out within each model) over shared words;
+  permutation null, 2000 shuffles. Pass: rho > 0.2 and p < 0.001 in all three pairs.
+  Qwen3-1.7B vs SmolLM2-1.7B: 2986 shared words, rho -0.038, p 0.0335  no
+  Qwen3-1.7B vs OLMo-2-1B: 3969 shared words, rho -0.008, p 0.6152  no
+  SmolLM2-1.7B vs OLMo-2-1B: 2986 shared words, rho -0.000, p 0.9840  no
+  P15 DOES NOT HOLD (0 of 3 pairs)
+
+Descriptive (no thresholds): mean residual lap turn (SD units) by WordNet supersense,
+all words incl. the original lists, supersenses with >= 15 words in every model:
+  supersense               Qwen3-1.7B   SmolLM2-1.7B      OLMo-2-1B   n (Qwen)
+  noun.food                     -0.05          +0.14          +0.37      15  concrete
+  verb.social                   +0.17          +0.05          +0.18      26  
+  noun.cognition                +0.30          -0.04          +0.03      69  mental
+  verb.contact                  +0.33          +0.11          -0.16      32  
+  verb.motion                   -0.01          +0.24          +0.02      23  
+  noun.attribute                -0.07          +0.11          +0.17      38  abstract
+  verb.perception               -0.03          +0.43          -0.21      18  
+  noun.group                    +0.08          +0.25          -0.14      78  
+  verb.stative                  +0.00          -0.01          +0.17      36  
+  noun.state                    -0.20          -0.14          +0.44      26  abstract
+  verb.possession               +0.20          +0.01          -0.11      27  
+  noun.quantity                 +0.27          +0.00          -0.20      26  abstract
+  noun.substance                +0.11          -0.01          -0.05      16  concrete
+  noun.location                 -0.14          -0.04          +0.23      21  
+  noun.artifact                 -0.01          -0.07          +0.09     155  concrete
+  adv.all                       +0.02          +0.02          -0.03     143  
+  noun.act                      -0.03          +0.09          -0.06      94  abstract
+  noun.person                   +0.01          -0.03          +0.01     126  
+  adj.all                       -0.10          +0.05          +0.03     406  
+  noun.communication            +0.11          -0.05          -0.12     112  
+  verb.cognition                +0.03          -0.12          +0.01      50  
+  noun.time                     -0.06          -0.28          +0.22      42  abstract
+  verb.change                   -0.21          +0.13          -0.09      40  
+  adj.pert                      -0.24          +0.10          -0.11      20  
+  verb.communication            -0.04          -0.14          -0.08      72  
+  verb.creation                 -0.06          -0.17          -0.04      19  
+  noun.object                   -0.19          -0.17          +0.08      19  concrete
+  noun.body                     -0.52          +0.03          +0.19      16  concrete
+  supersense profile correlation Qwen3-1.7B vs SmolLM2-1.7B: r = +0.08
+  supersense profile correlation Qwen3-1.7B vs OLMo-2-1B: r = -0.41
+  supersense profile correlation SmolLM2-1.7B vs OLMo-2-1B: r = -0.35
+
+Descriptive: pronouns (self / other), residual lap turn in SD units (0 = average word):
+  Qwen3-1.7B     myself +0.6  our +0.5  you -1.3  your -1.2  him -1.3  his +1.3  she -0.4  her -0.6  they -0.4  them -0.1  their -1.0
+  SmolLM2-1.7B   myself +0.3  our +1.4  you -0.3  your -0.6  him -0.2  his -0.1  she -0.3  her +1.1  they -0.4  them +0.7  their -0.6
+  OLMo-2-1B      myself +0.7  our +1.1  you +0.1  your +0.2  him +2.2  his -0.0  she +1.9  her -0.8  they +1.4  them -1.2  their -0.3

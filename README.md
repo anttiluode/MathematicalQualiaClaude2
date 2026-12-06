@@ -85,6 +85,25 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Experiment 2a: the large-vocabulary test (P13–P15), pre-registered Dec 6, before the run
+
+P12 failed narrowly on 24 mental vs 52 concrete nouns I picked by hand. Sol's reading of the results adds the sharper question: **mental-state nouns (belief, memory, intention) also turn more than non-mental abstract nouns (law, war, money)** — 0.67 / 0.73 / 0.64 in the middle — so the line may be *about minds*, not about concreteness. Neither can be decided on 76 words.
+
+`supersense.py` reuses what the broad lens already measured for ~4,000 words per model (`words_mid.csv`; no GPU) and replaces my lists with an **external labelling**: each word's WordNet supersense (its dominant one, ≥ 60% of its SemCor-weighted senses, else unlabelled). Frequency is **real corpus frequency** (wordfreq, Zipf scale) instead of the token-id proxy. **Words from my original lists are left out**, so this is a held-out replication.
+
+* mental nouns = noun.cognition, noun.feeling, noun.motive
+* concrete nouns = noun.artifact, animal, food, plant, body, object, substance
+* non-mental abstract nouns = noun.possession, act, event, state, attribute, time, quantity, relation, process, phenomenon
+
+**Predictions:**
+
+* **P13 (replication at scale).** Mental vs concrete nouns, per-word middle-window lap turn, regression on group + Zipf frequency + unembedding norm + half-lens reliability + lens gain: bootstrap 95% interval **above 0 in at least two of three families**.
+* **P14 (about minds, not abstraction).** Mental vs non-mental abstract nouns, same test, same rule.
+* **P15 (do the models agree on which words turn?).** Exploratory in Sol's analysis (rank correlations 0.35–0.43); here with frequency, norm, reliability and gain regressed out of each model's turns first: Spearman **ρ > 0.2 with permutation p < 0.001 in all three model pairs**.
+* Descriptive only: the turn profile over all WordNet supersenses in each model and its agreement across models; and pronouns (I / me / you / he / she / they…), for the "self and other" question, which cannot be tested properly with a handful of tokens.
+
+**Calibration (dry run on shuffled turns, 200 shuffles):** a single test passes falsely 2.8% of the time; the two-of-three rule never passed falsely (0 of 400). `python supersense.py --shuffle` reproduces a dry run.
+
 ## Experiment 1: the broad lens (P11) and the coherence control (P12)
 
 `broadlens.py` rebuilds the J-lens for all three models from **the same 32 WikiText-103 paragraphs** (validation split, seed 0, saved to `runs/passages.json`), 144 tokens each, **the first 16 positions not averaged** (attention sinks, as in Ostrow et al.), in two halves of 16 (even / odd passages). It saves the full lens and both half-lenses, measures the lens's split-half reliability, runs the depth sweep on all three, and writes `words_mid.csv`: per word, the median lap turn over the middle-window loops plus two lens-quality covariates — **reliability** (how well the word's vector agrees between the two half-lenses) and **gain** (`|u J| / |u|`).
@@ -132,6 +151,7 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 | file | what it does |
 |---|---|
 | `broadlens.py` | Broad J-lens per model (WikiText-103, two halves, checkpointed), split-half reliability, depth sweeps on full and half lenses. |
+| `supersense.py` | Experiment 2a: WordNet-supersense groups, real frequencies, held-out words; P13–P15 from `words_mid.csv` (no GPU). |
 | `coherence.py` | Experiment 1b: word-side a, ρ_τ, ρ_c and lag spectrum for every lexicon word, on held-out text (forward version optional). |
 | `score.py` | P11 and P12 verdicts and the secondary table; compares with the first repo's thin-lens numbers. |
 | `sweep.py`, `operations.py`, `depth_profile.py` | Depth sweep of all three-band loops, the word-group contrasts, the depth-profile plot (from the first repo). |

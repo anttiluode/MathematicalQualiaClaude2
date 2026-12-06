@@ -4,3 +4,6 @@ numpy
 scipy
 matplotlib
 datasets
+nltk
+wordfreq
+scipy
