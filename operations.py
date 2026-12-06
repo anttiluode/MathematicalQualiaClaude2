@@ -56,20 +56,27 @@ def perm_p(a, b, n=10000, rng=None):
     return (cnt + 1) / (n + 1)
 
 
-def adjusted_diff(W, m, ca, cb, nboot=2000, rng=None):
-    """OLS on all categorised words: z(m) ~ category dummies + logid + lognorm.
-    Returns coef(ca) - coef(cb) in SD units and a bootstrap 95% CI."""
+def adjusted_diff(W, m, ca, cb, nboot=2000, rng=None, extra=()):
+    """OLS on all categorised words: z(m) ~ category dummies + logid + lognorm (+ extra
+    covariates, e.g. per-word lens reliability or coherence; Dec 6 2026, after Ostrow et al.).
+    Returns coef(ca) - coef(cb) in SD units and a bootstrap 95% CI.
+    Words with a non-finite value in m or any covariate are dropped."""
     rng = rng or np.random.default_rng(1)
-    idx = np.array([i for i, c in enumerate(W["cat"]) if c is not None])
+    cols = ["logid", "lognorm"] + list(extra)
+    ok = lambda i: np.isfinite(W[m][i]) and all(np.isfinite(W[k][i]) for k in cols)  # noqa: E731
+    idx = np.array([i for i, c in enumerate(W["cat"]) if c is not None and ok(i)])
     cats = sorted({W["cat"][i] for i in idx})
-    y = W[m][idx]
+    y = np.asarray(W[m], float)[idx]
     y = (y - y.mean()) / (y.std() + 1e-12)
+    Z = [np.asarray(W[k], float)[idx] for k in cols]
+    Z = [(z - z.mean()) / (z.std() + 1e-12) for z in Z]
+    off = 1 + len(cols)
 
     def fit(sel):
-        X = [np.ones(len(sel)), W["logid"][idx][sel], W["lognorm"][idx][sel]]
+        X = [np.ones(len(sel))] + [z[sel] for z in Z]
         X += [np.array([W["cat"][idx[s]] == c for s in sel], float) for c in cats[1:]]
         beta = np.linalg.lstsq(np.stack(X, 1), y[sel], rcond=None)[0]
-        coef = {cats[0]: 0.0, **{c: beta[3 + j] for j, c in enumerate(cats[1:])}}
+        coef = {cats[0]: 0.0, **{c: beta[off + j] for j, c in enumerate(cats[1:])}}
         return coef[ca] - coef[cb]
 
     allsel = np.arange(len(idx))

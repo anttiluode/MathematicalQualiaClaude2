@@ -19,6 +19,10 @@ For each model:
     python broadlens.py --models Qwen/Qwen3-1.7B          # one model
     python score.py                                       # verdicts, afterwards (seconds)
 
+Each passage is 144 tokens; the first 16 positions (attention sinks) are not averaged, as in
+Ostrow et al. (2026). Writes runs/<model>/words_mid.csv: per word, the median lap turn over the
+middle-window loops plus the P12 covariates (half-lens reliability, lens gain).
+
 Cost: N x hidden/rows backward passes per model (32 x 128 = 4096 at the defaults).
 Not timed on an RTX 3060; my guess is 2-4 hours per model. Stop any time with Ctrl+C
 and re-run the same command: it resumes from the last checkpoint.
@@ -43,12 +47,13 @@ MODELS = {
 }
 
 
-def wikitext_passages(n, seed=0, min_chars=800):
+def wikitext_passages(n, seed=0, min_chars=1000, exclude=()):
     """N paragraphs from WikiText-103 (validation split, raw), long enough for 128 tokens."""
     from datasets import load_dataset
     ds = load_dataset("Salesforce/wikitext", "wikitext-103-raw-v1", split="validation")
+    ex = set(exclude)
     paras = [t.strip() for t in ds["text"]
-             if len(t.strip()) >= min_chars and not t.strip().startswith("=")]
+             if len(t.strip()) >= min_chars and not t.strip().startswith("=") and t.strip() not in ex]
     rng = random.Random(seed)
     rng.shuffle(paras)
     return paras[:n]
@@ -73,6 +78,62 @@ def split_half_reliability(model, tok, JA, JB, n_words=2000):
         c = (a * b).sum(1) / (a.norm(dim=1) * b.norm(dim=1) + 1e-12)
         out.append(float(c.median()))
     return out
+
+
+MID = (0.35, 0.60)
+
+
+def mid_words(model, tok, J, JA, JB, a, log):
+    """Per word, over every loop starting in the pre-registered middle window: median lap
+    turn, plus two per-word quality covariates for P12 (after Ostrow et al. Eq. 12, which
+    shows low-coherence words get small, noise-dominated lens vectors):
+      reliability = median over the loops' layers of cos(v_halfA, v_halfB)  (lens SNR)
+      log_gain    = mean over those layers of log(|u J_l| / |u|)             (lens strength)"""
+    import sweep as sw
+    from mq import geometry as geo
+    from mq.lexicon import category_of
+    ids, words, U = sw.words_and_U(model, tok, 300 if a.smoke else a.words)
+    N, L, w = len(words), J.shape[0], 2
+    V = [geo.unit_rows((U @ J[l].float()).numpy()).astype(np.float32) for l in range(L)]
+    rng = np.random.default_rng(0)
+    perm = rng.permutation(N)
+    train, test = perm[:N // 2], perm[N // 2:]
+    turns, layers_used = [], set()
+    for s_ in range(w, L):
+        for st in range(1, L):
+            bands = [list(range(st + j * s_, st + j * s_ + w)) for j in range(3)]
+            if bands[-1][-1] > L - 1:
+                break
+            if not (MID[0] <= (st + 1) / L <= MID[1]):
+                continue
+            X = {b: geo.prep(np.mean([V[l] for l in ls], 0)) for b, ls in zip("SWM", bands)}
+            P = sw.fast_basis([X[b] for b in "SWM"], sa_k(a))
+            Y = {b: X[b] @ P for b in "SWM"}
+            H, _, _ = geo.loop_maps(Y, ["S", "W", "M"], train, test)
+            turns.append(geo.lap_turn(Y["S"], H))
+            layers_used.update(l for b in bands for l in b)
+    if not turns:
+        log("  (no loops in the middle window)")
+        return None
+    turn = np.median(np.stack(turns), 0)
+    lu = sorted(layers_used)
+    un = U.norm(dim=1).numpy()
+    rel, gain = [], []
+    for l in lu:
+        A_, B_ = (U @ JA[l].float()).numpy(), (U @ JB[l].float()).numpy()
+        rel.append(np.sum(A_ * B_, 1) / (np.linalg.norm(A_, axis=1) * np.linalg.norm(B_, axis=1) + 1e-12))
+        gain.append(np.log(np.linalg.norm((U @ J[l].float()).numpy(), axis=1) / (un + 1e-12) + 1e-12))
+    cat = category_of()
+    rows = [dict(word=words[i], token_id=ids[i], cat=cat.get(words[i]) or "", lap_turn_mid=float(turn[i]),
+                 reliability=float(np.median([r[i] for r in rel])), log_gain=float(np.mean([g[i] for g in gain])),
+                 u_norm=float(un[i])) for i in range(N)]
+    log(f"  middle window: {len(turns)} loops over layers {lu[0]}-{lu[-1]}; "
+        f"median word reliability {np.median([r['reliability'] for r in rows]):.2f}")
+    return rows
+
+
+def sa_k(a):
+    return 16 if a.smoke else 128
 
 
 def run_model(model_id, tag, a, texts, log):
@@ -146,9 +207,17 @@ def run_model(model_id, tag, a, texts, log):
         sw.save(rows, adj, d, f"{tag} broad lens ({name})")
         if name == "full":
             sw.summarise(rows, adj, log=log)
+    rows = mid_words(model, tok, J, JA, JB, a, log)
+    if rows:
+        import csv
+        with open(os.path.join(out, "words_mid.csv"), "w", newline="", encoding="utf-8") as f:
+            wr = csv.DictWriter(f, fieldnames=list(rows[0]))
+            wr.writeheader()
+            wr.writerows(rows)
     with open(os.path.join(out, "meta.json"), "w") as f:
         json.dump({"model": model_id, "tag": tag, "layers": L, "passages": len(ctx),
-                   "tokens_per_passage": a.tokens, "split_half_reliability": rel}, f, indent=1)
+                   "tokens_per_passage": a.tokens, "skip": a.skip,
+                   "split_half_reliability": rel}, f, indent=1)
     del model
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
@@ -158,9 +227,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--passages", type=int, default=32)
-    ap.add_argument("--tokens", type=int, default=128)
+    ap.add_argument("--tokens", type=int, default=144,
+                    help="tokens per passage; the first --skip are attention-sink positions and are not averaged")
     ap.add_argument("--rows", type=int, default=16, help="cotangent rows per backward pass (VRAM vs speed)")
-    ap.add_argument("--skip", type=int, default=2)
+    ap.add_argument("--skip", type=int, default=16,
+                    help="source positions excluded from the average (Ostrow et al. skip 16: attention sinks)")
     ap.add_argument("--words", type=int, default=4000)
     ap.add_argument("--ckpt_every", type=int, default=4)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")

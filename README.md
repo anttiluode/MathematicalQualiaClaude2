@@ -2,7 +2,9 @@
 
 ## The one question
 
-> **In the middle of a language model, do *things* hold still while *operations* move — and is that the model, or our lens?**
+> **In the middle of a language model, do *things* hold still while *operations* move — and is that the model, or a lens built to prefer stillness?**
+
+Why the last clause (added Dec 6, after Ostrow, Qian, Liu & Fiete, *A Mathematical Theory of the Jacobian Lens*, arXiv 2610.31955v3): they prove the J-lens is a coherence filter. Its leading directions maximise growth through depth (a) × steadiness across token lags (ρ_τ) × consistency across contexts (ρ_c), and every word's lens vector is a mixture of those coherent modes, `j_q = Σ σ_i ⟨u_i, w_q⟩ v_i` (their Eqs. 11–12). Averaging over lags is the zero-frequency Fourier coefficient; whatever oscillates or flips with context cancels. So a word group can look "still" because the lens represents it well, and look "turning" because its lens vector is small and noisy. P12 and experiment 1b test exactly that.
 
 **Drift rule.** Every experiment here must answer this question or wait. Moving operations between models, closed loops, spirals and brain parallels are parked (bottom of this page) until it is answered.
 
@@ -22,9 +24,11 @@ The measurement: each word's J-lens direction (Gurnee et al. 2026) in three band
 
 **The open problem:** our lens averaged over 8 short hand-written sentences. Both papers average over hundreds to a thousand ordinary passages (Gurnee: 1,000 × 128 tokens; Murphy & Brostow: 256 WikiText-103 passages, with lenses from two halves of the corpus agreeing at Spearman 0.98–1.00). So the P7 failure cannot tell "the model" from "our lens". That is experiment 1.
 
-## Experiment 1: the broad lens (P11)
+## Experiment 1: the broad lens (P11) and the coherence control (P12)
 
-`broadlens.py` rebuilds the J-lens for all three models from **the same 32 WikiText-103 paragraphs** (validation split, seed 0, saved to `runs/passages.json`), 128 tokens each, in two halves of 16 (even / odd passages). It saves the full lens and both half-lenses, measures the lens's own split-half reliability, and runs the depth sweep on all three. `score.py` scores it.
+`broadlens.py` rebuilds the J-lens for all three models from **the same 32 WikiText-103 paragraphs** (validation split, seed 0, saved to `runs/passages.json`), 144 tokens each, **the first 16 positions not averaged** (attention sinks, as in Ostrow et al.), in two halves of 16 (even / odd passages). It saves the full lens and both half-lenses, measures the lens's split-half reliability, runs the depth sweep on all three, and writes `words_mid.csv`: per word, the median lap turn over the middle-window loops plus two lens-quality covariates — **reliability** (how well the word's vector agrees between the two half-lenses) and **gain** (`|u J| / |u|`).
+
+`coherence.py` (experiment 1b) measures Ostrow's three factors directly for every word of the pre-registered lists, on **12 held-out WikiText paragraphs the lens never saw**: it pushes the state along the word's lens direction at one position and follows the push to the last layer over 64 later tokens (central differences in float32; checked against an exact Jacobian in `tests/test_coherence.py`). Two layers (40% and 55% depth), plus random directions as a baseline.
 
 **Pre-registered (written before the run):**
 
@@ -33,14 +37,16 @@ The measurement: each word's J-lens direction (Gurnee et al. 2026) in three band
   * **withdrawn** if below **0.55 in two or more** — then "things stay put in the middle" was the thin lens, not the models, and this line ends;
   * anything else is reported as **mixed**, not as a pass.
 * **Half-lens check.** The effect must sit on the same side of 0.5 in both half-lenses for every model; otherwise 32 passages are not enough and the result is not interpreted.
-* Verbs, question words and the early/late windows are reported without thresholds.
+* **P12, coherence.** Per word, the middle-window lap turn is regressed on group + frequency proxy + unembedding norm (as before) **+ half-lens reliability + gain + measured a, ρ_τ, ρ_c**. In each model the mental-vs-concrete-noun difference **survives** if its bootstrap 95% interval stays above 0; it is **explained by coherence** if the interval includes 0 and the estimate falls below half of the uncontrolled one. **P12 holds if it survives in at least two families.** If P11 holds and P12 fails, the finding is withdrawn as a property of the lens (it sees things well and operations badly), not of the models.
+* Verbs, question words and the early/late windows are reported without thresholds; so is whether mental nouns are in fact less coherent (AUC on reliability, ρ_c, ρ_τ).
 
 ```
 python broadlens.py      # all three models; resumable (Ctrl+C, then re-run the same command)
-python score.py          # seconds; writes runs/score.txt
+python coherence.py      # after broadlens; float32, held-out text
+python score.py          # seconds; writes runs/score.txt (P11 and P12)
 ```
 
-Cost: 32 passages × 2048 / 16 = 4,096 backward passes per model. Not timed on the RTX 3060; my guess is 2–4 hours per model, so an overnight run. It checkpoints every 4 passages. Needs `datasets` (already used by FinnishEnglishPlatonicAlignment). Lens files (`*.pt`) are git-ignored; push everything else in `runs/`.
+Cost: 32 passages × 2048 / 16 = 4,096 backward passes per model for the lens; not timed on the RTX 3060, my guess is 2–4 hours per model, so an overnight run. `coherence.py` is about 1,300 batched forward passes per model in float32, my guess 10–30 minutes each. Needs `datasets`. Lens files (`*.pt`) are git-ignored; push everything else in `runs/`.
 
 ## Experiment 2 (calibration, pending): can our tools move an operation at all?
 
@@ -55,6 +61,7 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 ## Parked until P11 is answered
 
 * **Moving an operation between models** through a rotation fitted on concrete nouns only (Sol's Stage 3). Only meaningful if things really are the stable part, and if experiment 2 shows an operation can be moved inside one model.
+* **ω-J-lenses and the least-coherent directions** (Ostrow et al. Sec. 2.2): where operations might live if the ordinary lens filters them out. The candidate picture, a hypothesis only: an operation becomes visible and swappable once the model has *compiled* it into a context-coherent thing (Gurnee's fused `doubled` node; Ostrow's Fig. 8c, where trained transformers turn a context-flipping rule into context-coherent features). Only after P11/P12.
 * Closed loops / persistence across internal time; the cortical analogies.
 
 ## Files
@@ -62,14 +69,16 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 | file | what it does |
 |---|---|
 | `broadlens.py` | Broad J-lens per model (WikiText-103, two halves, checkpointed), split-half reliability, depth sweeps on full and half lenses. |
-| `score.py` | P11 verdict and the secondary table; compares with the first repo's thin-lens numbers. |
+| `coherence.py` | Experiment 1b: Ostrow's a, ρ_τ, ρ_c for every lexicon word's lens direction, on held-out text. |
+| `score.py` | P11 and P12 verdicts and the secondary table; compares with the first repo's thin-lens numbers. |
 | `sweep.py`, `operations.py`, `depth_profile.py` | Depth sweep of all three-band loops, the word-group contrasts, the depth-profile plot (from the first repo). |
 | `swap.py`, `mq/swap.py` | Operation swap bench. |
 | `mq/` | J-lens engine (exact, checked against brute-force autograd), geometry, word lists. |
-| `tests/` | J-lens exactness, geometry on planted data, swap algebra; `python broadlens.py --smoke --models tiny --passages 4` runs the whole pipeline on a tiny random model. |
+| `tests/` | J-lens exactness, geometry on planted data, swap algebra, coherence finite differences vs exact Jacobian; `python broadlens.py --smoke --models tiny --passages 4 --tokens 40 --skip 4` then `python coherence.py --smoke --models tiny --passages 2 --starts 4,10 --H 6` run the whole pipeline on a tiny random model. |
 
 ## Sources
 
 * Gurnee et al., *Verbalizable Representations Form a Global Workspace in Language Models*, arXiv 2607.15495 (2026).
 * Murphy & Brostow, *The Platonic Representation Hypothesis in Jacobian-Space*, arXiv 2611.33304 (2026).
 * Todd et al., *Function Vectors in Large Language Models*, ICLR 2024.
+* Ostrow, Qian, Liu & Fiete, *A Mathematical Theory of the Jacobian Lens*, arXiv 2610.31955v3 (2026).

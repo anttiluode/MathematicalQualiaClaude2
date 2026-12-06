@@ -10,6 +10,8 @@ import os
 
 import numpy as np
 
+from operations import adjusted_diff
+
 KEY = "mental_noun>concrete_noun"
 SECONDARY = ["mental_verb>physical_verb", "mental_noun>abstract_noun", "question_logic>plain_function"]
 MID, EARLY, LATE = (0.35, 0.60), (0.0, 0.25), (0.70, 1.0)
@@ -70,8 +72,88 @@ def main(root="runs"):
         for k in [KEY] + SECONDARY:
             e, m_, l_ = (window(p, L, k, *w)[0] for w in (EARLY, MID, LATE))
             say(f"  {t:14s} {k:32s} early {e:5.2f}  middle {m_:5.2f}  late {l_:5.2f}")
+    p12(root, tags, say)
     with open(os.path.join(root, "score.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+
+def load_words(root, t):
+    """W dict for operations.adjusted_diff from words_mid.csv (+ coherence.csv if present)."""
+    p = os.path.join(root, t, "words_mid.csv")
+    if not os.path.exists(p):
+        return None, False
+    R = list(csv.DictReader(open(p, encoding="utf-8")))
+    W = {"word": [r["word"] for r in R], "cat": [r["cat"] or None for r in R],
+         "logid": np.log1p(np.array([float(r["token_id"]) for r in R])),
+         "lognorm": np.log(np.array([float(r["u_norm"]) for r in R])),
+         "turn": np.array([float(r["lap_turn_mid"]) for r in R]),
+         "reliability": np.array([float(r["reliability"]) for r in R]),
+         "log_gain": np.array([float(r["log_gain"]) for r in R])}
+    cp = os.path.join(root, t, "coherence.csv")
+    have = os.path.exists(cp)
+    if have:
+        C = {}
+        for r in csv.DictReader(open(cp, encoding="utf-8")):
+            C.setdefault(r["word"], []).append((float(r["a"]), float(r["rho_tau"]), float(r["rho_c"])))
+        get = lambda w, k: float(np.mean([x[k] for x in C[w]])) if w in C else np.nan  # noqa: E731
+        W["log_a"] = np.log(np.array([get(w, 0) for w in W["word"]]))
+        W["rho_tau"] = np.array([get(w, 1) for w in W["word"]])
+        W["rho_c"] = np.array([get(w, 2) for w in W["word"]])
+    return W, have
+
+
+def auc(x, y):
+    x, y = np.asarray(x), np.asarray(y)
+    x, y = x[np.isfinite(x)], y[np.isfinite(y)]
+    return float(((x[:, None] > y[None]) + 0.5 * (x[:, None] == y[None])).mean()) if len(x) and len(y) else float("nan")
+
+
+def p12(root, tags, say):
+    """P12: does 'mental nouns turn more than concrete nouns' (middle window, broad lens) survive
+    when each word's lens quality is held equal? Controls: half-lens reliability and lens gain
+    (always), plus measured coherence a, rho_tau, rho_c (if coherence.py has run)."""
+    say("")
+    say("P12: mental vs concrete nouns, per-word median lap turn over the middle-window loops,")
+    say("     regression in SD units with a bootstrap 95% interval:")
+    say("       base     = frequency proxy + unembedding norm (as in the first repo)")
+    say("       +quality = base + half-lens reliability + lens gain")
+    say("       +coher.  = +quality + log a + rho_tau + rho_c (coherence audit, if run)")
+    say("     survives if the fullest control's interval is above 0; explained by coherence if it")
+    say("     includes 0 and the estimate is under half of base. P12 holds if it survives in >= 2 families.")
+    verdicts = []
+    for t in tags:
+        W, have = load_words(root, t)
+        if W is None:
+            say(f"  {t}: no words_mid.csv")
+            continue
+        base = adjusted_diff(W, "turn", "mental_noun", "concrete_noun", nboot=1000)
+        qual = adjusted_diff(W, "turn", "mental_noun", "concrete_noun", nboot=1000, extra=["reliability", "log_gain"])
+        res = [("base", base), ("+quality", qual)]
+        if have:
+            coh = adjusted_diff(W, "turn", "mental_noun", "concrete_noun", nboot=1000,
+                                extra=["reliability", "log_gain", "log_a", "rho_tau", "rho_c"])
+            res.append(("+coher.", coh))
+        for name, (e, ci) in res:
+            say(f"  {t:14s} {name:9s} {e:+.2f} SD  [{ci[0]:+.2f}, {ci[1]:+.2f}]")
+        e, ci = res[-1][1]
+        if ci[0] > 0:
+            v = "survives"
+        elif e < 0.5 * base[0]:
+            v = "explained by coherence"
+        else:
+            v = "weakened, not decided"
+        verdicts.append(v)
+        say(f"  {t:14s} -> {v} (control: {res[-1][0]})")
+        m = [i for i, c in enumerate(W["cat"]) if c == "mental_noun"]
+        c_ = [i for i, c in enumerate(W["cat"]) if c == "concrete_noun"]
+        desc = f"     are mental nouns less well represented?  AUC(concrete > mental): reliability " \
+               f"{auc(W['reliability'][c_], W['reliability'][m]):.2f}, gain {auc(W['log_gain'][c_], W['log_gain'][m]):.2f}"
+        if have:
+            desc += f", rho_c {auc(W['rho_c'][c_], W['rho_c'][m]):.2f}, rho_tau {auc(W['rho_tau'][c_], W['rho_tau'][m]):.2f}"
+        say(desc)
+    if verdicts:
+        n = sum(v == "survives" for v in verdicts)
+        say(f"P12 {'HOLDS' if n >= 2 else 'DOES NOT HOLD'}: survives in {n} of {len(verdicts)} families.")
 
 
 if __name__ == "__main__":
