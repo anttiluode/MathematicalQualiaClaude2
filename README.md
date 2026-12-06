@@ -85,9 +85,19 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Experiment 2c: recognise the exact word in another model by how it moves (P18–P19), pre-registered Dec 6, before the run
+
+Sol's question: take a word's fingerprint in one model and search all 2,758 fingerprints of another model. Does the same word come first? No classifier, no labels. Random top-1 is 1/2758 = **0.036%**.
+
+`identify.py` compares, for each directed model pair: position at one depth (0.56), position at all depths, **change** (11 depth-to-depth steps), **change shape** (the steps minus their mean — the net displacement S(0.95) − S(0.10), which is pure "where", is removed; this is the strictest "how without where"), and a control with each word's steps in random order.
+
+* **P18.** Change alone: top-1 identification **above 1%** (≈ 28× chance) in **all six** directed pairs.
+* **P19.** Change shape: top-1 **above 1%** in **all six** directed pairs.
+* Checked before the run on the no-information test data: change and change shape give 0.0–0.1% top-1 and median rank ≈ 1,400 of 2,758, i.e. chance.
+
 ## Results of experiment 2b (Dec 6, analysed in the cloud session on the pushed fingerprints; script unchanged since pre-registration)
 
-**Short version.** A word's *change* through depth is meaningful and **shared across models** (P17 holds, 6 of 6). But it does **not add meaning beyond where the word is** at its best depth: P16 passes as written, and I am **not counting that pass**, because the comparison it rests on turned out to be flawed (below). Measured without any fitted rotation, **physical things and groups change least in all three models**.
+**Short version.** A word's *change* through depth is meaningful and **shared across models** (P17 holds, 6 of 6). But adding it **did not improve the classifier beyond where the word is** at its best depth: P16 passes as written, and I am **not counting that pass**, because the comparison it rests on turned out to be flawed (below). Measured without any fitted rotation, **physical things and groups change least in all three models**.
 
 ### P16: passes as written, withdrawn by me as not showing what it was meant to show
 
@@ -97,7 +107,7 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 | SmolLM2-1.7B (0.80) | **0.703** | 0.665 | 0.549 |
 | OLMo-2-1B (0.95) | **0.688** | 0.672 | 0.536 |
 
-The registered criterion (position + change vs position + shuffled change) passes in all three, gain +0.12 to +0.14 in 100% of repeats. But **position alone beats position + change in every model.** The control was damaged by 100 dimensions of noise; the real change hurts less only because it overlaps with the position information. So the change carries meaning, but **nothing beyond the best single position**. My planted test could not catch this: there, the position held no information at all. The right control would have been position alone, or position at two depths, at matched capacity. The same holds with all word classes (descriptive run: 0.770 alone vs 0.734 with change, Qwen3).
+The registered criterion (position + change vs position + shuffled change) passes in all three, gain +0.12 to +0.14 in 100% of repeats. But **position alone beats position + change in every model.** The control was damaged by 100 dimensions of noise; the real change hurts less only because it overlaps with the position information. So the change carries meaning, but adding it **did not improve this classifier over the best single position** (Sol's more careful wording: that is not proof the change holds nothing more; a different task or classifier might find it). My planted test could not catch this: there, the position held no information at all. The right control would have been position alone, or position at two depths, at matched capacity. The same holds with all word classes (descriptive run: 0.770 alone vs 0.734 with change, Qwen3).
 
 ### P17: holds, 6 of 6
 
@@ -234,6 +244,7 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 | file | what it does |
 |---|---|
 | `broadlens.py` | Broad J-lens per model (WikiText-103, two halves, checkpointed), split-half reliability, depth sweeps on full and half lenses. |
+| `identify.py` | Experiment 2c: exact-word identification across models from position, change, change shape (P18–P19). |
 | `fingerprints.py` | Experiment 2b: per-word relational fingerprints across depth (anchor cosines), P16–P17; `extract` needs the cached lenses, `analyze` runs anywhere. |
 | `supersense.py` | Experiment 2a: WordNet-supersense groups, real frequencies, held-out words; P13–P15 from `words_mid.csv` (no GPU). |
 | `coherence.py` | Experiment 1b: word-side a, ρ_τ, ρ_c and lag spectrum for every lexicon word, on held-out text (forward version optional). |
