@@ -28,7 +28,9 @@ The measurement: each word's J-lens direction (Gurnee et al. 2026) in three band
 
 `broadlens.py` rebuilds the J-lens for all three models from **the same 32 WikiText-103 paragraphs** (validation split, seed 0, saved to `runs/passages.json`), 144 tokens each, **the first 16 positions not averaged** (attention sinks, as in Ostrow et al.), in two halves of 16 (even / odd passages). It saves the full lens and both half-lenses, measures the lens's split-half reliability, runs the depth sweep on all three, and writes `words_mid.csv`: per word, the median lap turn over the middle-window loops plus two lens-quality covariates — **reliability** (how well the word's vector agrees between the two half-lenses) and **gain** (`|u J| / |u|`).
 
-`coherence.py` (experiment 1b) measures Ostrow's three factors directly for every word of the pre-registered lists, on **12 held-out WikiText paragraphs the lens never saw**: it pushes the state along the word's lens direction at one position and follows the push to the last layer over 64 later tokens (central differences in float32; checked against an exact Jacobian in `tests/test_coherence.py`). Two layers (40% and 55% depth), plus random directions as a baseline.
+`coherence.py` (experiment 1b) measures Ostrow's three factors **on the word side**, for every word of the pre-registered lists, on **12 held-out WikiText paragraphs the lens never saw**. A word's lens vector is the average, over contexts and lags, of its backward gradient `g_q(c, ℓ, τ) = K(c, ℓ, τ)ᵀ w_q`; so the audit takes those per-context gradients (one backward pass per batch of words gives every lag and every layer) and measures their size `a`, their steadiness across lags `ρ_τ`, and their agreement across contexts `ρ_c`. This separates "the word's gradient really differs between contexts" (low `ρ_c` at normal size) from "the word is weakly or poorly estimated" (small `a`, low half-lens reliability). The same gradients give each word's **lag spectrum** for free — its strength at ω = π/4, π/2, π relative to ω = 0, which is Ostrow's ω-lens question, reported descriptively. `--forward` adds Ostrow's original forward version (the averaged direction pushed forward, float32 finite differences), also descriptive. Checked: finite differences against an exact Jacobian, and the backward gradients against the forward responses as exact transposes (`tests/test_coherence.py`).
+
+Note the three different axes (Sol): the ω-lens is about **token lag**, our holonomy is about **layer depth**, and the original spiral idea was about **recurrent time**. Ostrow's paper does not revive the spiral.
 
 **Pre-registered (written before the run):**
 
@@ -37,16 +39,16 @@ The measurement: each word's J-lens direction (Gurnee et al. 2026) in three band
   * **withdrawn** if below **0.55 in two or more** — then "things stay put in the middle" was the thin lens, not the models, and this line ends;
   * anything else is reported as **mixed**, not as a pass.
 * **Half-lens check.** The effect must sit on the same side of 0.5 in both half-lenses for every model; otherwise 32 passages are not enough and the result is not interpreted.
-* **P12, coherence.** Per word, the middle-window lap turn is regressed on group + frequency proxy + unembedding norm (as before) **+ half-lens reliability + gain + measured a, ρ_τ, ρ_c**. In each model the mental-vs-concrete-noun difference **survives** if its bootstrap 95% interval stays above 0; it is **explained by coherence** if the interval includes 0 and the estimate falls below half of the uncontrolled one. **P12 holds if it survives in at least two families.** If P11 holds and P12 fails, the finding is withdrawn as a property of the lens (it sees things well and operations badly), not of the models.
+* **P12, coherence.** Per word, the middle-window lap turn is regressed on group + frequency proxy + unembedding norm (as before) **+ half-lens reliability + gain + the word-side a, ρ_τ, ρ_c** (averaged over layers at 35–75% depth, the layers the middle-window loops use). *Amended Dec 6, 10:10, before any run: the coherence covariates are the word-side ones, after Sol pointed out that our lap turn is built from backward word gradients, not forward pushes.* In each model the mental-vs-concrete-noun difference **survives** if its bootstrap 95% interval stays above 0; it is **explained by coherence** if the interval includes 0 and the estimate falls below half of the uncontrolled one. **P12 holds if it survives in at least two families.** If P11 holds and P12 fails, the finding is withdrawn as a property of the lens (it sees things well and operations badly), not of the models.
 * Verbs, question words and the early/late windows are reported without thresholds; so is whether mental nouns are in fact less coherent (AUC on reliability, ρ_c, ρ_τ).
 
 ```
 python broadlens.py      # all three models; resumable (Ctrl+C, then re-run the same command)
-python coherence.py      # after broadlens; float32, held-out text
+python coherence.py      # after broadlens; word side, bfloat16, held-out text (--forward adds the forward audit)
 python score.py          # seconds; writes runs/score.txt (P11 and P12)
 ```
 
-Cost: 32 passages × 2048 / 16 = 4,096 backward passes per model for the lens; not timed on the RTX 3060, my guess is 2–4 hours per model, so an overnight run. `coherence.py` is about 1,300 batched forward passes per model in float32, my guess 10–30 minutes each. Needs `datasets`. Lens files (`*.pt`) are git-ignored; push everything else in `runs/`.
+Cost: 32 passages × 2048 / 16 = 4,096 backward passes per model for the lens; not timed on the RTX 3060, my guess is 2–4 hours per model, so an overnight run. `coherence.py` is about 600 backward passes per model, my guess 10–20 minutes each. Needs `datasets`. Lens files (`*.pt`) are git-ignored; push everything else in `runs/`.
 
 ## Experiment 2 (calibration, pending): can our tools move an operation at all?
 
@@ -69,12 +71,12 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 | file | what it does |
 |---|---|
 | `broadlens.py` | Broad J-lens per model (WikiText-103, two halves, checkpointed), split-half reliability, depth sweeps on full and half lenses. |
-| `coherence.py` | Experiment 1b: Ostrow's a, ρ_τ, ρ_c for every lexicon word's lens direction, on held-out text. |
+| `coherence.py` | Experiment 1b: word-side a, ρ_τ, ρ_c and lag spectrum for every lexicon word, on held-out text (forward version optional). |
 | `score.py` | P11 and P12 verdicts and the secondary table; compares with the first repo's thin-lens numbers. |
 | `sweep.py`, `operations.py`, `depth_profile.py` | Depth sweep of all three-band loops, the word-group contrasts, the depth-profile plot (from the first repo). |
 | `swap.py`, `mq/swap.py` | Operation swap bench. |
 | `mq/` | J-lens engine (exact, checked against brute-force autograd), geometry, word lists. |
-| `tests/` | J-lens exactness, geometry on planted data, swap algebra, coherence finite differences vs exact Jacobian; `python broadlens.py --smoke --models tiny --passages 4 --tokens 40 --skip 4` then `python coherence.py --smoke --models tiny --passages 2 --starts 4,10 --H 6` run the whole pipeline on a tiny random model. |
+| `tests/` | J-lens exactness, geometry on planted data, swap algebra, coherence finite differences vs exact Jacobian; `python broadlens.py --smoke --models tiny --passages 4 --tokens 40 --skip 4` then `python coherence.py --smoke --models tiny --passages 2 --touts 20,30 --H 8` run the whole pipeline on a tiny random model. |
 
 ## Sources
 

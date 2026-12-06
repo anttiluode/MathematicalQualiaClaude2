@@ -92,13 +92,20 @@ def load_words(root, t):
     cp = os.path.join(root, t, "coherence.csv")
     have = os.path.exists(cp)
     if have:
+        # word-side factors (per-context backward gradients), averaged over the layers the
+        # middle-window loops use (relative depth 0.35-0.75)
+        L = json.load(open(os.path.join(root, t, "meta.json")))["layers"]
         C = {}
         for r in csv.DictReader(open(cp, encoding="utf-8")):
-            C.setdefault(r["word"], []).append((float(r["a"]), float(r["rho_tau"]), float(r["rho_c"])))
+            if r.get("side", "word") != "word" or not (0.35 <= int(r["layer"]) / L <= 0.75):
+                continue
+            C.setdefault(r["word"], []).append([float(r[k]) for k in ("a", "rho_tau", "rho_c", "spec_pi2", "spec_pi")])
         get = lambda w, k: float(np.mean([x[k] for x in C[w]])) if w in C else np.nan  # noqa: E731
         W["log_a"] = np.log(np.array([get(w, 0) for w in W["word"]]))
         W["rho_tau"] = np.array([get(w, 1) for w in W["word"]])
         W["rho_c"] = np.array([get(w, 2) for w in W["word"]])
+        W["spec_pi2"] = np.array([get(w, 3) for w in W["word"]])
+        W["spec_pi"] = np.array([get(w, 4) for w in W["word"]])
     return W, have
 
 
@@ -117,7 +124,7 @@ def p12(root, tags, say):
     say("     regression in SD units with a bootstrap 95% interval:")
     say("       base     = frequency proxy + unembedding norm (as in the first repo)")
     say("       +quality = base + half-lens reliability + lens gain")
-    say("       +coher.  = +quality + log a + rho_tau + rho_c (coherence audit, if run)")
+    say("       +coher.  = +quality + word-side log a + rho_tau + rho_c (coherence.py, if run)")
     say("     survives if the fullest control's interval is above 0; explained by coherence if it")
     say("     includes 0 and the estimate is under half of base. P12 holds if it survives in >= 2 families.")
     verdicts = []
@@ -151,6 +158,9 @@ def p12(root, tags, say):
         if have:
             desc += f", rho_c {auc(W['rho_c'][c_], W['rho_c'][m]):.2f}, rho_tau {auc(W['rho_tau'][c_], W['rho_tau'][m]):.2f}"
         say(desc)
+        if have:
+            say(f"     omega-lens question, AUC(mental > concrete) of strength at omega relative to omega 0: "
+                f"pi/2 {auc(W['spec_pi2'][m], W['spec_pi2'][c_]):.2f}, pi {auc(W['spec_pi'][m], W['spec_pi'][c_]):.2f}")
     if verdicts:
         n = sum(v == "survives" for v in verdicts)
         say(f"P12 {'HOLDS' if n >= 2 else 'DOES NOT HOLD'}: survives in {n} of {len(verdicts)} families.")
