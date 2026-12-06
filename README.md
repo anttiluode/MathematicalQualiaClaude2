@@ -85,6 +85,29 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Experiment 2b: semantic transport — how a word's relations change through depth (P16–P17), pre-registered Dec 6, before the run
+
+Sol's point about our lap turn: in one loop **every word is turned by the same fitted rotation H**; a word's turn only says how much it sits in H's turning planes. It is not the word's own transformation, and not something the model executes. And experiment 2a found that the per-word turn is shared across models (P15). So the next question is the "how" itself, measured per word, without any fitted rotation:
+
+> Does *how* a word's relations change through depth carry meaning that *where* it is does not — and is that "how" shared across independently trained models?
+
+`fingerprints.py`. **256 anchor words** (frequent, shared by all three models, chosen once with seed 0, never evaluated). At **12 relative depths** (0.10 … 0.95) each word's broad-lens vector is compared with every anchor's (centred cosines): `S_w(d)` is the word's **relational position** at depth d, and `D_w(d) = S_w(d+1) − S_w(d)` is **how those relations change**. The anchors are the same words in every model, so S and D are directly comparable across models with no alignment or rotation. Labels: WordNet supersenses; the **primary test uses noun classes only** (act, artifact, attribute, cognition, communication, group, person; ≥ 30 words each), so part of speech is held constant and only meaning can separate them.
+
+**Predictions:**
+
+* **P16 (does the "how" add meaning beyond the "where"?).** Supersense classification by logistic regression, 20 × stratified 5-fold CV, the same folds throughout. Compare **position at the best single depth + change** against **position + the same change shuffled across words** (same dimensions, same capacity, no link between word and change; the best depth is picked on the same folds, which favours position). Pass per model: gain ≥ +0.02 accuracy and positive in ≥ 90% of repeats. **Holds if it passes in at least two of three families.**
+* **P17 (is the "how" shared across models?).** Train on model A's **change-only** fingerprints of half the words; test on model B's change-only fingerprints of the **other half** (no word seen in training); 5 random halvings; null: test labels permuted 2,000 times. Pass per directed pair: mean accuracy above the null's 99th percentile. **Holds if all six directed pairs pass.**
+* Descriptive only: an H-free turning measure (each word's total relational drift `Σ|D_w|`), its agreement across models and with the old lap turn; drift by class; whether **antonyms** (WordNet) share their *change* more than random pairs do, compared with how much they share their *position*. Also `--classes all` (all parts of speech) as a descriptive run.
+
+**Checked before the run** (`tests` are planted data built from the real word lists): with class information planted **only in the change**, P16 passes 3/3 and P17 6/6 (transfer accuracy 1.00); with no information, P16 fails and P17 fails 0/6. The first version of P16 (trajectory vs best depth, without the shuffled control) failed to see the planted change at all; the shuffled-change control replaced it before anything was run on real data.
+
+```
+python fingerprints.py extract    # on the RTX 3060: needs the cached broad lenses; minutes; writes runs/<model>/fingerprints.npz (~18 MB each)
+git add -f runs/*/fingerprints.npz runs/fingerprint_words.json   # push these
+python fingerprints.py analyze    # (I can run this part in the cloud once the .npz files are pushed)
+```
+Needs `scikit-learn`, `nltk` (+ `nltk.download('wordnet')`), `wordfreq`.
+
 ## Results of experiment 2a (Dec 6, run in the cloud session on the pushed `words_mid.csv`)
 
 **Short version.** At scale, on held-out words with an external labelling, **the mental-noun claims fail** (P13 1 of 3, P14 0 of 3). What holds, strongly, is that **the three models agree on which words turn** (P15, all pairs), and the shared ordering is **physical things turn least, verbs turn most**.
@@ -179,6 +202,7 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 | file | what it does |
 |---|---|
 | `broadlens.py` | Broad J-lens per model (WikiText-103, two halves, checkpointed), split-half reliability, depth sweeps on full and half lenses. |
+| `fingerprints.py` | Experiment 2b: per-word relational fingerprints across depth (anchor cosines), P16–P17; `extract` needs the cached lenses, `analyze` runs anywhere. |
 | `supersense.py` | Experiment 2a: WordNet-supersense groups, real frequencies, held-out words; P13–P15 from `words_mid.csv` (no GPU). |
 | `coherence.py` | Experiment 1b: word-side a, ρ_τ, ρ_c and lag spectrum for every lexicon word, on held-out text (forward version optional). |
 | `score.py` | P11 and P12 verdicts and the secondary table; compares with the first repo's thin-lens numbers. |
