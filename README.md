@@ -24,6 +24,67 @@ The measurement: each word's J-lens direction (Gurnee et al. 2026) in three band
 
 **The open problem:** our lens averaged over 8 short hand-written sentences. Both papers average over hundreds to a thousand ordinary passages (Gurnee: 1,000 × 128 tokens; Murphy & Brostow: 256 WikiText-103 passages, with lenses from two halves of the corpus agreeing at Spearman 0.98–1.00). So the P7 failure cannot tell "the model" from "our lens". That is experiment 1.
 
+## Results, Dec 6 2026 (broad lens + coherence audit; run on the RTX 3060, about 6–7 hours)
+
+**Short version.** Under a broad lens, things stay put in the middle in all three families (**P11 holds**, Qwen by a hair). Whether that is the models rather than the lens's taste for coherence **did not pass** the pre-registered test (**P12 fails**, 1 of 3 families; the other two miss by an interval touching zero). But the coherence audit itself runs *against* the artifact explanation: the lens represents mental nouns *better* than concrete nouns, not worse. So the claim is **not established and not explained away**.
+
+![broad lens depth profile](runs/depth_profile_broad.png)
+
+### P11: holds in all three families
+
+| model | broad lens | half A | half B | thin lens, concrete / abstract sentences | lens split-half cos, mid layer |
+|---|---|---|---|---|---|
+| Qwen3-1.7B | **0.621** | 0.618 | 0.624 | 0.67 / 0.64 | 0.98 |
+| SmolLM2-1.7B | **0.778** | 0.785 | 0.716 | 0.85 / 0.66 | 0.95 |
+| OLMo-2-1B | **0.674** | 0.638 | 0.693 | 0.65 / **0.48** | 0.93 |
+
+(Median AUC, mental vs concrete nouns, loops starting at 35–60% depth. Needed: above 0.62 in all three.)
+
+* **OLMo-2's P7 failure was the 8-sentence lens.** With 32 varied Wikipedia paragraphs it is 0.67, and both independent halves agree.
+* **Qwen passes by 0.001**, and one half-lens (0.618) sits just under the line. Its peak is earlier (0.3–0.5 depth, figure) and the pre-set window reaches into its decline. A pass, but the thinnest one.
+* The half-lens check passes: both halves on the same side of 0.5 in every model. The lens is reliable: split-half cosine 0.93–0.98 at mid depth, 0.96–0.99 for the words in the middle window.
+
+### P12: fails as written
+
+Per word, middle-window lap turn, mental vs concrete nouns, regression in SD units, bootstrap 95% interval (`runs/score.txt`):
+
+| model | base | + reliability, gain | + word-side a, ρ_τ, ρ_c | verdict |
+|---|---|---|---|---|
+| Qwen3-1.7B | +0.16 [−0.24, +0.54] | +0.35 [−0.09, +0.74] | **+0.45 [−0.00, +0.86]** | not decided |
+| SmolLM2-1.7B | +1.02 [+0.60, +1.48] | +1.04 [+0.55, +1.61] | **+0.80 [+0.22, +1.35]** | survives |
+| OLMo-2-1B | +0.67 [+0.27, +1.11] | +0.58 [+0.12, +1.08] | **+0.49 [−0.02, +1.09]** | not decided |
+
+**P12 does not hold (1 of 3).** By the rule written before the run, "things stay put in the middle" is therefore **not established as a property of the models**, and that verdict stands.
+
+What the rule assumed, though, was that a failure would mean the lens sees mental words badly. The audit says the opposite:
+
+| AUC (mental noun > concrete noun) | Qwen3 | SmolLM2 | OLMo-2 |
+|---|---|---|---|
+| half-lens reliability | 0.76 | 0.89 | 0.81 |
+| lag coherence ρ_τ (word side, held-out text) | 0.75 | 0.91 | 0.78 |
+| context coherence ρ_c | 0.48 | 0.46 | 0.40 |
+| size a | 0.55 | 0.42 | 0.12 |
+
+* Mental nouns' lens vectors are **more** reliable and their gradients **steadier across tokens** than concrete nouns'; context coherence is about equal. The Ostrow filter is not hiding mental words here.
+* **No single control removes the effect** (diagnostic, after the run): each covariate alone leaves Qwen +0.15 to +0.35, SmolLM2 +0.98 to +1.13, OLMo-2 +0.56 to +0.77. With all five the estimate stays at +0.45 to +0.80 SD and the intervals widen: five covariates on 24 mental and 52 concrete nouns is a test with too little power for this many controls. Qwen's lower bound moves between −0.00 and +0.01 with the bootstrap seed; it is on the line.
+* My reading, flagged as post hoc: **real but under-powered**, not an artifact. That reading earns nothing until a larger test passes.
+
+### Secondary (no thresholds)
+
+* **The late reversal is back under the broad lens, in all three:** near the output, concrete nouns turn *more* (late medians 0.21, 0.31; OLMo-2's last loops 0.24). With the thin lens it followed the contexts; WikiText is largely factual, concrete text, so this may still be content-driven. Not interpreted.
+* **Mental vs abstract nouns** (law, war, money): 0.67 / 0.73 / 0.64 in the middle. Stronger than with the thin lens; the effect is not just "abstract".
+* **Mental vs physical verbs:** 0.73 / 0.75 / 0.55. Strong in Qwen3 and SmolLM2 again, weak in OLMo-2, as before.
+* **The ω-lens question:** do mental nouns carry relatively more fast-changing (ω ≠ 0) gradient strength? AUC at π/2: 0.58 / 0.72 / 0.51. No consistent signal.
+* **Words vs random directions:** word gradients are larger and (in Qwen3, SmolLM2) more context-coherent than random cotangents; the audit measures something real.
+
+### Where the one question stands
+
+> In the middle of a language model, do things hold still while operations move — and is that the model, or a lens built to prefer stillness?
+
+* **Things hold still in the middle:** yes, in three families, under the lens both papers use.
+* **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
+* **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
+
 ## Experiment 1: the broad lens (P11) and the coherence control (P12)
 
 `broadlens.py` rebuilds the J-lens for all three models from **the same 32 WikiText-103 paragraphs** (validation split, seed 0, saved to `runs/passages.json`), 144 tokens each, **the first 16 positions not averaged** (attention sinks, as in Ostrow et al.), in two halves of 16 (even / odd passages). It saves the full lens and both half-lenses, measures the lens's split-half reliability, runs the depth sweep on all three, and writes `words_mid.csv`: per word, the median lap turn over the middle-window loops plus two lens-quality covariates — **reliability** (how well the word's vector agrees between the two half-lenses) and **gain** (`|u J| / |u|`).
