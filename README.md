@@ -85,6 +85,38 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Results of experiment 2b (Dec 6, analysed in the cloud session on the pushed fingerprints; script unchanged since pre-registration)
+
+**Short version.** A word's *change* through depth is meaningful and **shared across models** (P17 holds, 6 of 6). But it does **not add meaning beyond where the word is** at its best depth: P16 passes as written, and I am **not counting that pass**, because the comparison it rests on turned out to be flawed (below). Measured without any fitted rotation, **physical things and groups change least in all three models**.
+
+### P16: passes as written, withdrawn by me as not showing what it was meant to show
+
+| noun classes (6; chance 0.20) | position alone (best depth) | position + change | position + shuffled change |
+|---|---|---|---|
+| Qwen3-1.7B (best depth 0.80) | **0.683** | 0.664 | 0.548 |
+| SmolLM2-1.7B (0.80) | **0.703** | 0.665 | 0.549 |
+| OLMo-2-1B (0.95) | **0.688** | 0.672 | 0.536 |
+
+The registered criterion (position + change vs position + shuffled change) passes in all three, gain +0.12 to +0.14 in 100% of repeats. But **position alone beats position + change in every model.** The control was damaged by 100 dimensions of noise; the real change hurts less only because it overlaps with the position information. So the change carries meaning, but **nothing beyond the best single position**. My planted test could not catch this: there, the position held no information at all. The right control would have been position alone, or position at two depths, at matched capacity. The same holds with all word classes (descriptive run: 0.770 alone vs 0.734 with change, Qwen3).
+
+### P17: holds, 6 of 6
+
+| train → test (change-only fingerprints, unseen words) | change only | null 99% | position at depth 0.5 |
+|---|---|---|---|
+| Qwen3 → SmolLM2 / OLMo-2 | 0.458 / 0.350 | ≈ 0.20 | 0.526 / 0.533 |
+| SmolLM2 → Qwen3 / OLMo-2 | 0.460 / 0.355 | ≈ 0.20 | 0.539 / 0.575 |
+| OLMo-2 → Qwen3 / SmolLM2 | 0.360 / 0.402 | ≈ 0.20 | 0.547 / 0.517 |
+
+* A classifier trained only on how one model's word-relations **change** through depth recognises the meaning class of words it never saw **in another model**, at about twice chance. The "how" is shared across independently trained models.
+* The **position transfers better** (0.52–0.58). Transferring positions through shared anchor words is a known technique (relative representations, Moschella et al., ICLR 2023), so that column is the expected baseline, not news. The change column is the new part, and it is weaker.
+* Plain reading: the change largely reflects *how a word's relations form on the way to their final position*, and that process is similar across models.
+
+### Descriptive
+
+* **Change-free-of-H turning.** Each word's total relational drift through depth, with no fitted rotation, agrees across models (ρ 0.38 Qwen–Smol, 0.41 Qwen–OLMo, 0.64 Smol–OLMo). It correlates with the old lap turn in Qwen3 and SmolLM2 (0.21, 0.23), not in OLMo-2 (0.00).
+* **Who changes least** (SD units within model): **artifacts −0.47 / −0.68 / −0.65** and **groups −0.34 / −0.59 / −0.61** in all three; cognition −0.09 / −0.19 / +0.02. "Physical things stay put" shows up again, now in a measure that does not depend on the fitted rotation Sol objected to.
+* **Antonyms** share their change (+0.26 to +0.28) more than synonyms (+0.16 to +0.19) and random pairs (0.00). But they share their position even more (+0.39 vs +0.27), as antonyms are known to do. No special "antonym change signature".
+
 ## Experiment 2b: semantic transport — how a word's relations change through depth (P16–P17), pre-registered Dec 6, before the run
 
 Sol's point about our lap turn: in one loop **every word is turned by the same fitted rotation H**; a word's turn only says how much it sits in H's turning planes. It is not the word's own transformation, and not something the model executes. And experiment 2a found that the per-word turn is shared across models (P15). So the next question is the "how" itself, measured per word, without any fitted rotation:
