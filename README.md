@@ -85,6 +85,34 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Results of experiment 2a (Dec 6, run in the cloud session on the pushed `words_mid.csv`)
+
+**Short version.** At scale, on held-out words with an external labelling, **the mental-noun claims fail** (P13 1 of 3, P14 0 of 3). What holds, strongly, is that **the three models agree on which words turn** (P15, all pairs), and the shared ordering is **physical things turn least, verbs turn most**.
+
+| | Qwen3-1.7B | SmolLM2-1.7B | OLMo-2-1B | verdict |
+|---|---|---|---|---|
+| **P13** mental vs concrete nouns (58–85 vs 189–207 held-out words) | −0.01 [−0.29, +0.28] | **+0.43 [+0.16, +0.70]** | +0.25 [−0.04, +0.55] | **fails** (1 of 3) |
+| **P14** mental vs non-mental abstract nouns | −0.08 [−0.37, +0.21] | +0.18 [−0.06, +0.43] | +0.19 [−0.11, +0.48] | **fails** (0 of 3) |
+| **P15** agreement on which words turn (ρ, residual turns) | Qwen–Smol **+0.34** | Smol–OLMo **+0.37** | Qwen–OLMo **+0.32** | **holds** (all p < 0.001) |
+
+(P13/P14 in SD units with bootstrap 95% intervals; frequency, norm, reliability and gain controlled.)
+
+* **"Mental nouns turn more" does not generalise.** On 76 hand-picked words it looked like three families; on WordNet's labels it is SmolLM2 only. In Qwen3, mental nouns sit *below* the average word. **"About minds" (P14) is not supported** in any family. The hand-picked lists were the weak point.
+* **The turn is a property of the word that the models share.** After removing frequency, unembedding norm and both lens-quality measures, the per-word turn still correlates 0.32–0.37 across independently trained models, on 3,000–4,000 shared words.
+* **What the shared ordering is** (descriptive, mean residual turn in SD units, all three models agree on the extremes):
+
+| turn most | Qwen3 | SmolLM2 | OLMo-2 | | turn least | Qwen3 | SmolLM2 | OLMo-2 |
+|---|---|---|---|---|---|---|---|---|
+| verb.change | +0.58 | +0.53 | +0.37 | | noun.food | −0.59 | −0.77 | −0.77 |
+| verb.stative | +0.87 | +0.33 | +0.17 | | noun.object | −0.35 | −0.71 | −0.69 |
+| verb.cognition | +0.77 | +0.40 | +0.11 | | noun.act | −0.44 | −0.13 | −0.48 |
+| verb.creation | +0.63 | +0.61 | −0.11 | | noun.substance | −0.20 | −0.32 | −0.45 |
+| verb.contact | +0.55 | +0.40 | +0.02 | | noun.artifact | −0.23 | −0.31 | −0.30 |
+
+  Profile agreement across models: r = 0.76 (Qwen–Smol), 0.61 (Smol–OLMo), 0.55 (Qwen–OLMo). Mental nouns (noun.cognition) are near zero: −0.28 / −0.02 / −0.01.
+* **So "things stay put" survives in its most literal form:** physical things (food, objects, substances, artifacts) turn least in all three models. What turns most is not "mental" words but **verbs** — words that relate other words — including physical verbs (contact, creation). That is close to the very first framing (things vs operations), but here it is a **descriptive** finding, not a pre-registered one, and verbs vs nouns is a part-of-speech difference that this design does not separate from meaning.
+* **Pronouns** (descriptive; single tokens, not a test): most turn strongly in all three — *our* +3.9 / +6.3 / +7.1, *myself* +1.4 / +1.7 / +1.9, *him* +2.0 / +3.6 / +1.7. Self and other turn alike; nothing here singles out the self.
+
 ## Experiment 2a: the large-vocabulary test (P13–P15), pre-registered Dec 6, before the run
 
 P12 failed narrowly on 24 mental vs 52 concrete nouns I picked by hand. Sol's reading of the results adds the sharper question: **mental-state nouns (belief, memory, intention) also turn more than non-mental abstract nouns (law, war, money)** — 0.67 / 0.73 / 0.64 in the middle — so the line may be *about minds*, not about concreteness. Neither can be decided on 76 words.
