@@ -1,0 +1,4 @@
+*.pt
+*.pt.tmp
+__pycache__/
+runs/**/checkpoint.pt
