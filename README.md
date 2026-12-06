@@ -85,6 +85,27 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Results of experiment 2c (Dec 6): a word can be recognised in another model by how it moves
+
+**P18 holds (6 of 6) and P19 holds (6 of 6).** Top-1 identification among 2,758 words, random = 0.036%:
+
+| A → B | position (one depth) | change | change shape (net displacement removed) | change, steps in random order |
+|---|---|---|---|---|
+| Qwen3 → SmolLM2 | 90.9% | **57.7%** | **34.9%** | 1.7% |
+| Qwen3 → OLMo-2 | 96.2% | **19.3%** | **6.1%** | 2.1% |
+| SmolLM2 → Qwen3 | 89.9% | **44.3%** | **28.7%** | 1.4% |
+| SmolLM2 → OLMo-2 | 93.9% | **33.5%** | **18.2%** | 2.4% |
+| OLMo-2 → Qwen3 | 96.2% | **15.7%** | **6.9%** | 1.1% |
+| OLMo-2 → SmolLM2 | 95.1% | **33.5%** | **19.2%** | 1.8% |
+
+* Even with where the word ends up removed (change shape), the exact word is found 170–970 times more often than chance. **Putting the steps in the wrong order destroys most of it**: when a change happens matters.
+* Position identifies the word almost perfectly (90–96%). That is expected: comparing positions through shared anchor words is a known way to line up two models' spaces (relative representations, Moschella et al. 2023).
+* Nearest neighbours by change shape (SmolLM2 → OLMo-2): *seven* → five, four, two, three; *believe* → did, knew, ask, suppose; *doctor* → medic, medical; *horse* finds itself at rank 4.
+
+**Post-hoc check (not pre-registered; `residual_check.py`, `runs/identify_residual.txt`).** Is this just each word settling toward its own position? Partly, and mostly: one shared rule per depth predicts **76–86% of every step's variance from the word's current position**. But the remainder — what each step adds that the current position does not predict — **still identifies the exact word in another model**: top-1 45.6% / 44.7% (Qwen3 ↔ SmolLM2), 31.7% / 32.2% (SmolLM2 ↔ OLMo-2), 13.3% / 12.5% (Qwen3 ↔ OLMo-2). A stricter variant that predicts each step from the whole position path is not well defined (the steps *are* differences of positions; with 512 path components the residual still gives 1.7–12.3% top-1) and is reported only for completeness.
+
+**Reading.** Three independently trained models agree not only on where words are, but on **what each stretch of depth adds to each word**: the word-specific news arriving at each depth, beyond what the previous depth predicts, is shared. That is about how representations are built, measured through the J-lens. It is **not** evidence of shared reasoning or computation; nothing here was intervened on.
+
 ## Experiment 2c: recognise the exact word in another model by how it moves (P18–P19), pre-registered Dec 6, before the run
 
 Sol's question: take a word's fingerprint in one model and search all 2,758 fingerprints of another model. Does the same word come first? No classifier, no labels. Random top-1 is 1/2758 = **0.036%**.
@@ -244,6 +265,7 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 | file | what it does |
 |---|---|
 | `broadlens.py` | Broad J-lens per model (WikiText-103, two halves, checkpointed), split-half reliability, depth sweeps on full and half lenses. |
+| `residual_check.py` | Post-hoc: identification from the part of each change that the current position does not predict. |
 | `identify.py` | Experiment 2c: exact-word identification across models from position, change, change shape (P18–P19). |
 | `fingerprints.py` | Experiment 2b: per-word relational fingerprints across depth (anchor cosines), P16–P17; `extract` needs the cached lenses, `analyze` runs anywhere. |
 | `supersense.py` | Experiment 2a: WordNet-supersense groups, real frequencies, held-out words; P13–P15 from `words_mid.csv` (no GPU). |

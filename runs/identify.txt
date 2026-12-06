@@ -1,0 +1,26 @@
+Experiment 2c: identify the exact word in another model (2758 candidates; random top-1 0.036%, top-10 0.36%)
+  P18: CHANGE alone, top-1 > 1% in all six directed pairs.
+  P19: CHANGE SHAPE (net displacement removed), top-1 > 1% in all six directed pairs.
+
+  A -> B                                    position@0.56            position path                   change             change shape   change, order shuffled
+                                  top1 / top10 / med rank  top1 / top10 / med rank  top1 / top10 / med rank  top1 / top10 / med rank  top1 / top10 / med rank
+  Qwen3-1.7B -> SmolLM2-1.7B       90.9%   97.3%      1     94.3%   98.4%      1     57.7%   84.3%      1     34.9%   66.0%      3      1.7%    7.9%    257  
+  Qwen3-1.7B -> OLMo-2-1B          96.2%   99.8%      1     98.3%   99.9%      1     19.3%   50.7%     10      6.1%   23.0%     72      2.1%    8.9%    236  
+  SmolLM2-1.7B -> Qwen3-1.7B       89.9%   96.4%      1     92.5%   97.7%      1     44.3%   76.9%      2     28.7%   57.9%      6      1.4%    7.6%    262  
+  SmolLM2-1.7B -> OLMo-2-1B        93.9%   97.6%      1     96.0%   98.5%      1     33.5%   62.8%      4     18.2%   46.2%     14      2.4%    9.6%    220  
+  OLMo-2-1B -> Qwen3-1.7B          96.2%   99.7%      1     97.5%   99.8%      1     15.7%   45.0%     14      6.9%   21.8%     77      1.1%    5.7%    351  
+  OLMo-2-1B -> SmolLM2-1.7B        95.1%   97.7%      1     96.3%   98.7%      1     33.5%   65.1%      4     19.2%   46.6%     13      1.8%    7.9%    280  
+
+  P18 (change): top-1 > 1% in 6 of 6 pairs -> HOLDS
+  P19 (change shape): top-1 > 1% in 6 of 6 pairs -> HOLDS
+
+Examples, SmolLM2 -> OLMo-2, change shape: the 5 nearest OLMo-2 words to each SmolLM2 word
+    horse      rank of itself     4   nearest: max, spe, surpr, horse, blow
+    bread      rank of itself    65   nearest: comfort, cook, bur, thr, coffee
+    king       rank of itself   102   nearest: sav, bur, stone, hum, mar
+    believe    rank of itself    52   nearest: did, knew, ask, suppose, send
+    quickly    rank of itself     7   nearest: late, bel, mar, cont, array
+    under      rank of itself    28   nearest: combined, following, protected, existing, defined
+    music      rank of itself   384   nearest: string, spe, mus, ped, var
+    seven      rank of itself    19   nearest: five, four, two, protected, three
+    doctor     rank of itself   212   nearest: medic, medical, ben, mort, weap

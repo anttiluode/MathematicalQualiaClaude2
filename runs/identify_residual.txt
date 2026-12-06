@@ -1,0 +1,22 @@
+Post-hoc residual check (ridge lambda 10.0); random top-1 0.036%
+  Qwen3-1.7B -> SmolLM2-1.7B
+      residual | own position at that depth: top1  45.6%  top10  70.8%  median rank 2
+      residual | whole position path (512 PCs): top1  11.4%  top10  26.5%  median rank 85
+  Qwen3-1.7B -> OLMo-2-1B
+      residual | own position at that depth: top1  13.3%  top10  32.4%  median rank 47
+      residual | whole position path (512 PCs): top1   1.7%  top10   5.6%  median rank 532
+  SmolLM2-1.7B -> Qwen3-1.7B
+      residual | own position at that depth: top1  44.7%  top10  70.2%  median rank 2
+      residual | whole position path (512 PCs): top1  12.3%  top10  26.1%  median rank 81
+  SmolLM2-1.7B -> OLMo-2-1B
+      residual | own position at that depth: top1  31.7%  top10  56.0%  median rank 6
+      residual | whole position path (512 PCs): top1   6.7%  top10  16.1%  median rank 218
+  OLMo-2-1B -> Qwen3-1.7B
+      residual | own position at that depth: top1  12.5%  top10  32.7%  median rank 48
+      residual | whole position path (512 PCs): top1   2.0%  top10   5.6%  median rank 534
+  OLMo-2-1B -> SmolLM2-1.7B
+      residual | own position at that depth: top1  32.2%  top10  57.3%  median rank 6
+      residual | whole position path (512 PCs): top1   6.4%  top10  15.5%  median rank 214
+  Qwen3-1.7B: own position at each depth explains 85% of the change variance
+  SmolLM2-1.7B: own position at each depth explains 86% of the change variance
+  OLMo-2-1B: own position at each depth explains 76% of the change variance
