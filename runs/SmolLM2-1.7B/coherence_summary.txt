@@ -1,0 +1,11 @@
+SmolLM2-1.7B: medians by group, word side averaged over layers 9-18 (held-out text, 12 paragraphs); spec = strength at omega relative to omega 0
+  mental_verb     a   0.6582  rho_tau 0.395  rho_c 0.403  spec pi/4 0.58  pi/2 0.53  pi 0.49
+  physical_verb   a   0.6909  rho_tau 0.394  rho_c 0.390  spec pi/4 0.58  pi/2 0.53  pi 0.49
+  mental_noun     a   0.6728  rho_tau 0.397  rho_c 0.403  spec pi/4 0.58  pi/2 0.53  pi 0.49
+  concrete_noun   a   0.6750  rho_tau 0.392  rho_c 0.405  spec pi/4 0.58  pi/2 0.53  pi 0.49
+  abstract_noun   a   0.6895  rho_tau 0.396  rho_c 0.408  spec pi/4 0.58  pi/2 0.53  pi 0.49
+  question_logic  a   0.6589  rho_tau 0.401  rho_c 0.421  spec pi/4 0.58  pi/2 0.52  pi 0.49
+  modal           a   0.6499  rho_tau 0.397  rho_c 0.420  spec pi/4 0.59  pi/2 0.53  pi 0.49
+  plain_function  a   0.6745  rho_tau 0.398  rho_c 0.396  spec pi/4 0.59  pi/2 0.53  pi 0.49
+  concrete_adj    a   0.6670  rho_tau 0.399  rho_c 0.396  spec pi/4 0.58  pi/2 0.53  pi 0.49
+  random          a   0.5357  rho_tau 0.390  rho_c 0.386  spec pi/4 0.58  pi/2 0.53  pi 0.50

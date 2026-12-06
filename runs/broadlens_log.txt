@@ -1,0 +1,175 @@
+32 passages (WikiText-103 validation, seed 0), 144 tokens each
+[Qwen3-1.7B] loading Qwen/Qwen3-1.7B
+32 passages (WikiText-103 validation, seed 0), 144 tokens each
+[Qwen3-1.7B] loading Qwen/Qwen3-1.7B
+[Qwen3-1.7B] 32 passages, tokens per passage min 144 median 144
+[Qwen3-1.7B] passage 1/32  2.2 min this session, eta 69 min
+[Qwen3-1.7B] passage 2/32  4.4 min this session, eta 67 min
+[Qwen3-1.7B] passage 3/32  6.7 min this session, eta 64 min
+[Qwen3-1.7B] passage 4/32  8.9 min this session, eta 62 min
+[Qwen3-1.7B] passage 5/32  11.3 min this session, eta 61 min
+[Qwen3-1.7B] passage 6/32  13.5 min this session, eta 58 min
+[Qwen3-1.7B] passage 7/32  15.5 min this session, eta 55 min
+[Qwen3-1.7B] passage 8/32  17.4 min this session, eta 52 min
+[Qwen3-1.7B] passage 9/32  19.5 min this session, eta 50 min
+[Qwen3-1.7B] passage 10/32  21.4 min this session, eta 47 min
+[Qwen3-1.7B] passage 11/32  23.3 min this session, eta 44 min
+[Qwen3-1.7B] passage 12/32  25.1 min this session, eta 42 min
+[Qwen3-1.7B] passage 13/32  27.2 min this session, eta 40 min
+[Qwen3-1.7B] passage 14/32  29.1 min this session, eta 37 min
+[Qwen3-1.7B] passage 15/32  31.0 min this session, eta 35 min
+[Qwen3-1.7B] passage 16/32  32.9 min this session, eta 33 min
+[Qwen3-1.7B] passage 17/32  34.9 min this session, eta 31 min
+[Qwen3-1.7B] passage 18/32  36.8 min this session, eta 29 min
+[Qwen3-1.7B] passage 19/32  38.7 min this session, eta 26 min
+[Qwen3-1.7B] passage 20/32  40.6 min this session, eta 24 min
+[Qwen3-1.7B] passage 21/32  42.6 min this session, eta 22 min
+[Qwen3-1.7B] passage 22/32  44.5 min this session, eta 20 min
+[Qwen3-1.7B] passage 23/32  46.4 min this session, eta 18 min
+[Qwen3-1.7B] passage 24/32  48.3 min this session, eta 16 min
+[Qwen3-1.7B] passage 25/32  50.4 min this session, eta 14 min
+[Qwen3-1.7B] passage 26/32  52.3 min this session, eta 12 min
+[Qwen3-1.7B] passage 27/32  54.2 min this session, eta 10 min
+[Qwen3-1.7B] passage 28/32  56.1 min this session, eta 8 min
+[Qwen3-1.7B] passage 29/32  58.1 min this session, eta 6 min
+[Qwen3-1.7B] passage 30/32  60.0 min this session, eta 4 min
+[Qwen3-1.7B] passage 31/32  61.9 min this session, eta 2 min
+[Qwen3-1.7B] passage 32/32  63.8 min this session, eta 0 min
+[Qwen3-1.7B] split-half lens reliability (median cos per layer): 0.55 0.66 0.72 0.77 0.78 0.82 0.85 0.89 0.92 0.94 0.96 0.96 0.96 0.97 0.98 0.99 0.99 0.99 0.99 0.99 0.99 0.99 1.00 1.00 1.00 1.00 1.00 1.00
+[Qwen3-1.7B] depth sweep on the full lens
+4026 words, 28 layers; precomputing unit J-lens vectors per layer
+132 loops in 185 s
+top loops for the primary contrast (AUC, adjusted SD):
+  bands  8-9|12-13|16-17  AUC 0.82  adj +1.00   nouns/concrete 0.73  question/plain 0.54
+  bands 13-14|16-17|19-20  AUC 0.81  adj +0.94   nouns/concrete 0.77  question/plain 0.68
+  bands 12-13|14-15|16-17  AUC 0.80  adj +0.72   nouns/concrete 0.86  question/plain 0.83
+  bands 9-10|12-13|15-16  AUC 0.79  adj +0.94   nouns/concrete 0.60  question/plain 0.71
+  bands 14-15|17-18|20-21  AUC 0.79  adj +0.90   nouns/concrete 0.71  question/plain 0.69
+  mental_verb>physical_verb          median AUC over all 132 loops 0.51; share of loops > 0.6: 38%; < 0.4: 30%
+  mental_noun>concrete_noun          median AUC over all 132 loops 0.52; share of loops > 0.6: 32%; < 0.4: 16%
+  mental_noun>abstract_noun          median AUC over all 132 loops 0.59; share of loops > 0.6: 48%; < 0.4: 5%
+  question_logic>plain_function      median AUC over all 132 loops 0.67; share of loops > 0.6: 72%; < 0.4: 13%
+  modal>plain_function               median AUC over all 132 loops 0.78; share of loops > 0.6: 79%; < 0.4: 10%
+deepest CKA dips (block boundaries) between layers: 0|1 (0.87), 3|4 (0.94), 18|19 (0.96)
+[Qwen3-1.7B] depth sweep on the halfA lens
+4026 words, 28 layers; precomputing unit J-lens vectors per layer
+132 loops in 229 s
+[Qwen3-1.7B] depth sweep on the halfB lens
+4026 words, 28 layers; precomputing unit J-lens vectors per layer
+132 loops in 242 s
+  middle window: 40 loops over layers 9-27; median word reliability 0.99
+[SmolLM2-1.7B] loading HuggingFaceTB/SmolLM2-1.7B
+[SmolLM2-1.7B] 32 passages, tokens per passage min 144 median 144
+[SmolLM2-1.7B] passage 1/32  1.8 min this session, eta 55 min
+[SmolLM2-1.7B] passage 2/32  3.5 min this session, eta 53 min
+[SmolLM2-1.7B] passage 3/32  5.3 min this session, eta 51 min
+[SmolLM2-1.7B] passage 4/32  7.1 min this session, eta 49 min
+[SmolLM2-1.7B] passage 5/32  9.0 min this session, eta 48 min
+[SmolLM2-1.7B] passage 6/32  10.7 min this session, eta 47 min
+[SmolLM2-1.7B] passage 7/32  12.5 min this session, eta 45 min
+[SmolLM2-1.7B] passage 8/32  14.3 min this session, eta 43 min
+[SmolLM2-1.7B] passage 9/32  16.2 min this session, eta 41 min
+[SmolLM2-1.7B] passage 10/32  17.9 min this session, eta 39 min
+[SmolLM2-1.7B] passage 11/32  19.7 min this session, eta 38 min
+[SmolLM2-1.7B] passage 12/32  21.5 min this session, eta 36 min
+[SmolLM2-1.7B] passage 13/32  23.3 min this session, eta 34 min
+[SmolLM2-1.7B] passage 14/32  25.1 min this session, eta 32 min
+[SmolLM2-1.7B] passage 15/32  26.9 min this session, eta 31 min
+[SmolLM2-1.7B] passage 16/32  28.8 min this session, eta 29 min
+[SmolLM2-1.7B] passage 17/32  30.7 min this session, eta 27 min
+[SmolLM2-1.7B] passage 18/32  32.6 min this session, eta 25 min
+[SmolLM2-1.7B] passage 19/32  34.4 min this session, eta 24 min
+[SmolLM2-1.7B] passage 20/32  36.2 min this session, eta 22 min
+[SmolLM2-1.7B] passage 21/32  38.1 min this session, eta 20 min
+[SmolLM2-1.7B] passage 22/32  39.9 min this session, eta 18 min
+[SmolLM2-1.7B] passage 23/32  41.7 min this session, eta 16 min
+[SmolLM2-1.7B] passage 24/32  43.6 min this session, eta 15 min
+[SmolLM2-1.7B] passage 25/32  45.5 min this session, eta 13 min
+[SmolLM2-1.7B] passage 26/32  47.3 min this session, eta 11 min
+[SmolLM2-1.7B] passage 27/32  49.1 min this session, eta 9 min
+[SmolLM2-1.7B] passage 28/32  51.0 min this session, eta 7 min
+[SmolLM2-1.7B] passage 29/32  52.9 min this session, eta 5 min
+[SmolLM2-1.7B] passage 30/32  54.7 min this session, eta 4 min
+[SmolLM2-1.7B] passage 31/32  56.6 min this session, eta 2 min
+[SmolLM2-1.7B] passage 32/32  58.4 min this session, eta 0 min
+[SmolLM2-1.7B] split-half lens reliability (median cos per layer): 0.59 0.63 0.70 0.78 0.81 0.85 0.88 0.89 0.91 0.93 0.94 0.94 0.95 0.96 0.96 0.97 0.98 0.98 0.99 0.99 0.99 0.99 1.00 1.00
+[SmolLM2-1.7B] depth sweep on the full lens
+4024 words, 24 layers; precomputing unit J-lens vectors per layer
+90 loops in 143 s
+top loops for the primary contrast (AUC, adjusted SD):
+  bands 12-13|14-15|16-17  AUC 0.89  adj +1.44   nouns/concrete 0.84  question/plain 0.57
+  bands 11-12|14-15|17-18  AUC 0.86  adj +1.32   nouns/concrete 0.88  question/plain 0.52
+  bands 9-10|14-15|19-20  AUC 0.83  adj +1.35   nouns/concrete 0.77  question/plain 0.44
+  bands 10-11|12-13|14-15  AUC 0.82  adj +1.27   nouns/concrete 0.82  question/plain 0.50
+  bands 10-11|14-15|18-19  AUC 0.81  adj +1.17   nouns/concrete 0.85  question/plain 0.55
+  mental_verb>physical_verb          median AUC over all 90 loops 0.63; share of loops > 0.6: 56%; < 0.4: 9%
+  mental_noun>concrete_noun          median AUC over all 90 loops 0.63; share of loops > 0.6: 54%; < 0.4: 8%
+  mental_noun>abstract_noun          median AUC over all 90 loops 0.56; share of loops > 0.6: 44%; < 0.4: 0%
+  question_logic>plain_function      median AUC over all 90 loops 0.49; share of loops > 0.6: 9%; < 0.4: 16%
+  modal>plain_function               median AUC over all 90 loops 0.60; share of loops > 0.6: 52%; < 0.4: 7%
+deepest CKA dips (block boundaries) between layers: 0|1 (0.51), 1|2 (0.95), 8|9 (0.95)
+[SmolLM2-1.7B] depth sweep on the halfA lens
+4024 words, 24 layers; precomputing unit J-lens vectors per layer
+90 loops in 137 s
+[SmolLM2-1.7B] depth sweep on the halfB lens
+4024 words, 24 layers; precomputing unit J-lens vectors per layer
+90 loops in 136 s
+  middle window: 27 loops over layers 8-23; median word reliability 0.97
+[OLMo-2-1B] loading allenai/OLMo-2-0425-1B
+[OLMo-2-1B] 32 passages, tokens per passage min 144 median 144
+[OLMo-2-1B] passage 1/32  1.4 min this session, eta 44 min
+[OLMo-2-1B] passage 2/32  2.8 min this session, eta 42 min
+[OLMo-2-1B] passage 3/32  4.2 min this session, eta 40 min
+[OLMo-2-1B] passage 4/32  5.6 min this session, eta 39 min
+[OLMo-2-1B] passage 5/32  7.0 min this session, eta 38 min
+[OLMo-2-1B] passage 6/32  8.4 min this session, eta 36 min
+[OLMo-2-1B] passage 7/32  9.8 min this session, eta 35 min
+[OLMo-2-1B] passage 8/32  11.1 min this session, eta 33 min
+[OLMo-2-1B] passage 9/32  12.6 min this session, eta 32 min
+[OLMo-2-1B] passage 10/32  14.0 min this session, eta 31 min
+[OLMo-2-1B] passage 11/32  15.4 min this session, eta 29 min
+[OLMo-2-1B] passage 12/32  16.7 min this session, eta 28 min
+[OLMo-2-1B] passage 13/32  18.2 min this session, eta 27 min
+[OLMo-2-1B] passage 14/32  19.6 min this session, eta 25 min
+[OLMo-2-1B] passage 15/32  21.0 min this session, eta 24 min
+[OLMo-2-1B] passage 16/32  22.3 min this session, eta 22 min
+[OLMo-2-1B] passage 17/32  23.8 min this session, eta 21 min
+[OLMo-2-1B] passage 18/32  25.2 min this session, eta 20 min
+[OLMo-2-1B] passage 19/32  26.5 min this session, eta 18 min
+[OLMo-2-1B] passage 20/32  27.9 min this session, eta 17 min
+[OLMo-2-1B] passage 21/32  29.4 min this session, eta 15 min
+[OLMo-2-1B] passage 22/32  30.7 min this session, eta 14 min
+[OLMo-2-1B] passage 23/32  32.1 min this session, eta 13 min
+[OLMo-2-1B] passage 24/32  33.5 min this session, eta 11 min
+[OLMo-2-1B] passage 25/32  34.9 min this session, eta 10 min
+[OLMo-2-1B] passage 26/32  36.3 min this session, eta 8 min
+[OLMo-2-1B] passage 27/32  37.7 min this session, eta 7 min
+[OLMo-2-1B] passage 28/32  39.1 min this session, eta 6 min
+[OLMo-2-1B] passage 29/32  40.5 min this session, eta 4 min
+[OLMo-2-1B] passage 30/32  41.9 min this session, eta 3 min
+[OLMo-2-1B] passage 31/32  43.3 min this session, eta 1 min
+[OLMo-2-1B] passage 32/32  44.6 min this session, eta 0 min
+[OLMo-2-1B] split-half lens reliability (median cos per layer): 0.77 0.78 0.81 0.83 0.86 0.88 0.90 0.91 0.93 0.95 0.96 0.97 0.98 0.99 0.99 1.00
+[OLMo-2-1B] depth sweep on the full lens
+4026 words, 16 layers; precomputing unit J-lens vectors per layer
+30 loops in 50 s
+top loops for the primary contrast (AUC, adjusted SD):
+  bands  8-9|10-11|12-13  AUC 0.76  adj +0.94   nouns/concrete 0.75  question/plain 0.45
+  bands      2-3|5-6|8-9  AUC 0.68  adj +0.69   nouns/concrete 0.52  question/plain 0.48
+  bands      4-5|6-7|8-9  AUC 0.65  adj +0.45   nouns/concrete 0.54  question/plain 0.26
+  bands      3-4|5-6|7-8  AUC 0.64  adj +0.43   nouns/concrete 0.57  question/plain 0.38
+  bands  7-8|10-11|13-14  AUC 0.62  adj +0.57   nouns/concrete 0.69  question/plain 0.36
+  mental_verb>physical_verb          median AUC over all 30 loops 0.54; share of loops > 0.6: 20%; < 0.4: 7%
+  mental_noun>concrete_noun          median AUC over all 30 loops 0.54; share of loops > 0.6: 33%; < 0.4: 10%
+  mental_noun>abstract_noun          median AUC over all 30 loops 0.50; share of loops > 0.6: 27%; < 0.4: 7%
+  question_logic>plain_function      median AUC over all 30 loops 0.44; share of loops > 0.6: 0%; < 0.4: 37%
+  modal>plain_function               median AUC over all 30 loops 0.74; share of loops > 0.6: 90%; < 0.4: 3%
+deepest CKA dips (block boundaries) between layers: 11|12 (0.94), 12|13 (0.95), 14|15 (0.95)
+[OLMo-2-1B] depth sweep on the halfA lens
+4026 words, 16 layers; precomputing unit J-lens vectors per layer
+30 loops in 57 s
+[OLMo-2-1B] depth sweep on the halfB lens
+4026 words, 16 layers; precomputing unit J-lens vectors per layer
+30 loops in 66 s
+  middle window: 10 loops over layers 5-15; median word reliability 0.96
+all done; now run: python score.py
