@@ -85,6 +85,43 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Experiment 3b: transport the direction through the fitted rotation (P22–P23), pre-registered Dec 7, before the run
+
+Sol's question: does the geometry measured all weekend have **engineering value**? Experiment 3 found that a direction borrowed from an *earlier* layer works much less well at the target (54–78%) than one from a later layer (86–98%). `steer_transport.py` carries the earlier direction through the **fitted layer-to-layer rotation** (orthogonal Procrustes between the two layers' lens vectors, fitted on ~3,700 *other* words; the steering and calibration words are left out of the fit) and steers with that.
+
+* Conditions per (word, source, target): **direct** v_s (as in experiment 3); **transported** v_s R; **wrong planes** v_s O R Oᵀ with a random orthogonal O — rotates by *exactly the same angles* in random planes, so any gain must come from the right planes, not from rotating; the target's **own** direction (denominator); a **random** direction.
+* Same 240 words, 16 held-out prompts, layers and strength rule as experiment 3.
+
+**Predictions:**
+
+* **P22.** Transported beats direct: per-word bootstrap 95% interval of (transported − direct) transfer ratio **above 0 in at least two of three families**.
+* **P23.** For sources **earlier** than the target, transport **closes at least half of the gap** between direct injection and the target's own direction, in at least two of three families.
+* Reported: wrong-planes and random controls; later-source cases.
+
+Checked before the run: Procrustes recovers a planted rotation (max error 0.01 at noise 0.01); the wrong-planes control has identical rotation angles to the fitted map; the scoring passes on planted data with a real gain and is computed per word.
+
+```
+python steer_transport.py    # on the RTX 3060; writes runs/<model>/transport.csv and runs/steer_transport.txt
+```
+
+## Results of experiment 3 (Dec 7, run on the RTX 3060)
+
+**Short version.** Every word's direction works well at other layers. **Static vs changing makes almost no practical difference** (P20 passes as written by tiny margins and reverses in Qwen; P21 fails). What matters is **which way you borrow**: from a later layer it works almost as well as the target's own; from an earlier layer, much less.
+
+| | Qwen3-1.7B | SmolLM2-1.7B | OLMo-2-1B |
+|---|---|---|---|
+| mean transfer ratio, static / changing | 0.763 / 0.784 | 0.864 / 0.856 | 0.804 / 0.780 |
+| **P20** paired (static − changing), 95% CI | −0.021 [−0.027, −0.014] | +0.008 [+0.001, +0.015] | +0.024 [+0.018, +0.030] |
+| **P21** ρ(transfer, lap turn) | +0.139 (p 0.03) | −0.043 (p 0.51) | **−0.195 (p 0.002)** |
+| same-layer effect (median, nats) | 2.5–2.6 | 3.1 | 3.1–3.3 |
+| random direction (median, nats) | +0.01 | +0.28 | +0.25 |
+
+* **P20 holds as written (2 of 3)** and **P21 does not hold (1 of 3)**. Those verdicts stand. But the P20 differences are 0.8 and 2.4 points of transfer, and Qwen goes the other way: for steering, **the static/changing distinction has no practical weight**. This corrects the hopeful part of the earlier Reddit answer.
+* **Post-hoc (not pre-registered):**
+  * **Direction of borrowing dominates.** Source later than target: 0.95 / 0.98 (Qwen3), 0.94 / 0.95 (SmolLM2), 0.86 / 0.85 (OLMo-2) (static / changing). Source earlier: 0.54 / 0.55, 0.78 / 0.74, 0.74 / 0.69.
+  * **Raw similarity predicts transfer:** the cosine between the borrowed and the target's own direction correlates with the ratio, 0.35 / 0.37 / 0.51 (case level).
+  * **Relational drift** (fingerprints, no fitted rotation) predicts worse transfer in OLMo-2 (ρ −0.40, p 3e-10) but not in Qwen3 (+0.09) or SmolLM2 (0.00).
+
 ## Experiment 3: does a static word's direction still work at another layer? (P20–P21), pre-registered Dec 7, before the run
 
 A Reddit reader asked what the practical difference between static and changing words is. The practical claim would be: **a static word's direction can be found at one layer and used at others; a changing word's cannot.** That is causal, and nothing so far was causal. `steer_transfer.py` tests it.
@@ -285,6 +322,7 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 |---|---|
 | `broadlens.py` | Broad J-lens per model (WikiText-103, two halves, checkpointed), split-half reliability, depth sweeps on full and half lenses. |
 | `residual_check.py` | Post-hoc: identification from the part of each change that the current position does not predict. |
+| `steer_transport.py` | Experiment 3b: steering with the direction carried through the fitted layer-to-layer rotation vs direct, with a same-angles-wrong-planes control (P22–P23). |
 | `steer_transfer.py`, `make_steer_groups.py` | Experiment 3: cross-layer steering transfer, static vs changing words (P20–P21). |
 | `identify.py` | Experiment 2c: exact-word identification across models from position, change, change shape (P18–P19). |
 | `fingerprints.py` | Experiment 2b: per-word relational fingerprints across depth (anchor cosines), P16–P17; `extract` needs the cached lenses, `analyze` runs anywhere. |
