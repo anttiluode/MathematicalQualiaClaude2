@@ -85,6 +85,22 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Results of experiment 3b (Dec 7, run on the RTX 3060): the fitted geometry steers
+
+**P22 holds (3 of 3) and P23 holds (3 of 3).** Carrying a word's direction through the layer-to-layer rotation fitted on *other* words makes it work at the new layer almost as well as that layer's own direction. Rotating by the same angles in the wrong planes destroys it.
+
+| transfer ratio (own layer = 1) | Qwen3-1.7B | SmolLM2-1.7B | OLMo-2-1B |
+|---|---|---|---|
+| source **earlier**: direct → **transported** (wrong planes) | 0.55 → **0.96** (0.22) | 0.76 → **0.91** (0.33) | 0.72 → **0.95** (0.35) |
+| source later: direct → **transported** (wrong planes) | 0.96 → **0.99** (0.57) | 0.94 → **1.04** (0.59) | 0.85 → **0.96** (0.52) |
+| **P22** transported − direct, per word, 95% CI | +0.202 [+0.199, +0.205] | +0.121 [+0.117, +0.124] | +0.160 [+0.156, +0.165] |
+| **P23** share of the earlier-source gap closed | **91%** | **61%** | **81%** |
+
+* Nouns and verbs behave the same (e.g. Qwen3 earlier sources: 0.54 → 0.96 static, 0.55 → 0.96 changing).
+* It is reliable word by word: for earlier sources, 100% / 90% / 100% of the 240 words reach at least 0.8 of the layer's own effect after transport.
+* **What this does and does not show.** The fitted map lines up the two layers' lens vectors almost perfectly on the fitting words (mean cosine 0.87–1.00), so transport works largely by turning the borrowed direction into nearly the target's own. The non-trivial part is that a map learned from ~3,700 *other* words carries a *held-out* word's direction between layers and keeps its causal effect, and that the right planes matter (the same angles in random planes fail). What is **not** tested: transporting directions that do not come from the J-lens (probes, SAE features, function vectors), which is where this would be useful in practice.
+* **How it fits the rest.** Layers are close to rotations of one another (the loop nearly closes, experiment 1), so a fitted rotation is a good translator between layers. The small leftover where nouns and verbs differ (P11–P15) has no practical weight for steering (P20, P21).
+
 ## Experiment 3b: transport the direction through the fitted rotation (P22–P23), pre-registered Dec 7, before the run
 
 Sol's question: does the geometry measured all weekend have **engineering value**? Experiment 3 found that a direction borrowed from an *earlier* layer works much less well at the target (54–78%) than one from a later layer (86–98%). `steer_transport.py` carries the earlier direction through the **fitted layer-to-layer rotation** (orthogonal Procrustes between the two layers' lens vectors, fitted on ~3,700 *other* words; the steering and calibration words are left out of the fit) and steers with that.
