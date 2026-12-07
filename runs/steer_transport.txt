@@ -1,0 +1,78 @@
+Experiment 3b: transport a word's direction through the fitted layer-to-layer rotation (P22-P23)
+  P22: transported beats direct injection: per-word bootstrap 95% interval of (transported - direct)
+       transfer ratio above 0, in at least two of three families.
+  P23: for sources EARLIER than the target, transport closes at least half of the gap between direct
+       injection and the target layer's own direction, in at least two of three families.
+[Qwen3-1.7B] loading Qwen/Qwen3-1.7B
+[Qwen3-1.7B] fitted map 5->9 on 3766 words: mean cos raw 0.48 -> rotated 1.00
+[Qwen3-1.7B] fitted map 14->9 on 3766 words: mean cos raw 0.42 -> rotated 0.99
+[Qwen3-1.7B] fitted map 18->9 on 3766 words: mean cos raw 0.29 -> rotated 0.95
+[Qwen3-1.7B] fitted map 5->14 on 3766 words: mean cos raw 0.30 -> rotated 0.98
+[Qwen3-1.7B] fitted map 9->14 on 3766 words: mean cos raw 0.42 -> rotated 0.99
+[Qwen3-1.7B] fitted map 18->14 on 3766 words: mean cos raw 0.61 -> rotated 0.98
+[Qwen3-1.7B] fitted map 22->14 on 3766 words: mean cos raw 0.42 -> rotated 0.87
+[Qwen3-1.7B] fitted map 9->18 on 3766 words: mean cos raw 0.29 -> rotated 0.95
+[Qwen3-1.7B] fitted map 14->18 on 3766 words: mean cos raw 0.61 -> rotated 0.98
+[Qwen3-1.7B] fitted map 22->18 on 3766 words: mean cos raw 0.69 -> rotated 0.93
+[Qwen3-1.7B] fitted map 26->18 on 3766 words: mean cos raw 0.59 -> rotated 0.88
+[Qwen3-1.7B] strength c = 0.2 (median same-layer effect 2.40 nats on calibration words)
+[Qwen3-1.7B] 40/240 words
+[Qwen3-1.7B] 80/240 words
+[Qwen3-1.7B] 120/240 words
+[Qwen3-1.7B] 160/240 words
+[Qwen3-1.7B] 200/240 words
+[Qwen3-1.7B] 240/240 words
+  Qwen3-1.7B: 2640 of 2640 cases with own-layer effect >= 0.5 nats
+     P22 transported - direct, all sources, per word: +0.202 [+0.199, +0.205] over 240 words  pass
+     sources earlier: direct 0.547  transported 0.961  wrong planes 0.215   (own layer = 1)
+     sources later  : direct 0.962  transported 0.988  wrong planes 0.566   (own layer = 1)
+     P23 share of the earlier-source gap closed by transport: +0.91  pass
+[SmolLM2-1.7B] loading HuggingFaceTB/SmolLM2-1.7B
+[SmolLM2-1.7B] fitted map 5->8 on 3764 words: mean cos raw 0.76 -> rotated 0.99
+[SmolLM2-1.7B] fitted map 12->8 on 3764 words: mean cos raw 0.67 -> rotated 0.98
+[SmolLM2-1.7B] fitted map 15->8 on 3764 words: mean cos raw 0.46 -> rotated 0.94
+[SmolLM2-1.7B] fitted map 5->12 on 3764 words: mean cos raw 0.55 -> rotated 0.97
+[SmolLM2-1.7B] fitted map 8->12 on 3764 words: mean cos raw 0.67 -> rotated 0.98
+[SmolLM2-1.7B] fitted map 15->12 on 3764 words: mean cos raw 0.75 -> rotated 0.98
+[SmolLM2-1.7B] fitted map 18->12 on 3764 words: mean cos raw 0.50 -> rotated 0.93
+[SmolLM2-1.7B] fitted map 8->15 on 3764 words: mean cos raw 0.46 -> rotated 0.94
+[SmolLM2-1.7B] fitted map 12->15 on 3764 words: mean cos raw 0.75 -> rotated 0.98
+[SmolLM2-1.7B] fitted map 18->15 on 3764 words: mean cos raw 0.73 -> rotated 0.97
+[SmolLM2-1.7B] fitted map 22->15 on 3764 words: mean cos raw 0.51 -> rotated 0.88
+[SmolLM2-1.7B] strength c = 0.4 (median same-layer effect 2.94 nats on calibration words)
+[SmolLM2-1.7B] 40/240 words
+[SmolLM2-1.7B] 80/240 words
+[SmolLM2-1.7B] 120/240 words
+[SmolLM2-1.7B] 160/240 words
+[SmolLM2-1.7B] 200/240 words
+[SmolLM2-1.7B] 240/240 words
+  SmolLM2-1.7B: 2640 of 2640 cases with own-layer effect >= 0.5 nats
+     P22 transported - direct, all sources, per word: +0.121 [+0.117, +0.124] over 240 words  pass
+     sources earlier: direct 0.761  transported 0.907  wrong planes 0.329   (own layer = 1)
+     sources later  : direct 0.943  transported 1.042  wrong planes 0.589   (own layer = 1)
+     P23 share of the earlier-source gap closed by transport: +0.61  pass
+[OLMo-2-1B] loading allenai/OLMo-2-0425-1B
+[OLMo-2-1B] fitted map 3->5 on 3766 words: mean cos raw 0.73 -> rotated 0.99
+[OLMo-2-1B] fitted map 8->5 on 3766 words: mean cos raw 0.65 -> rotated 0.98
+[OLMo-2-1B] fitted map 10->5 on 3766 words: mean cos raw 0.51 -> rotated 0.95
+[OLMo-2-1B] fitted map 3->8 on 3766 words: mean cos raw 0.50 -> rotated 0.96
+[OLMo-2-1B] fitted map 5->8 on 3766 words: mean cos raw 0.65 -> rotated 0.98
+[OLMo-2-1B] fitted map 10->8 on 3766 words: mean cos raw 0.77 -> rotated 0.98
+[OLMo-2-1B] fitted map 12->8 on 3766 words: mean cos raw 0.52 -> rotated 0.94
+[OLMo-2-1B] fitted map 5->10 on 3766 words: mean cos raw 0.51 -> rotated 0.95
+[OLMo-2-1B] fitted map 8->10 on 3766 words: mean cos raw 0.77 -> rotated 0.98
+[OLMo-2-1B] fitted map 12->10 on 3766 words: mean cos raw 0.68 -> rotated 0.97
+[OLMo-2-1B] fitted map 14->10 on 3766 words: mean cos raw 0.46 -> rotated 0.92
+[OLMo-2-1B] strength c = 0.4 (median same-layer effect 2.78 nats on calibration words)
+[OLMo-2-1B] 40/240 words
+[OLMo-2-1B] 80/240 words
+[OLMo-2-1B] 120/240 words
+[OLMo-2-1B] 160/240 words
+[OLMo-2-1B] 200/240 words
+[OLMo-2-1B] 240/240 words
+  OLMo-2-1B: 2640 of 2640 cases with own-layer effect >= 0.5 nats
+     P22 transported - direct, all sources, per word: +0.160 [+0.156, +0.165] over 240 words  pass
+     sources earlier: direct 0.717  transported 0.947  wrong planes 0.350   (own layer = 1)
+     sources later  : direct 0.854  transported 0.957  wrong planes 0.516   (own layer = 1)
+     P23 share of the earlier-source gap closed by transport: +0.81  pass
+  P22 HOLDS (3)   P23 HOLDS (3)
