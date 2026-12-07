@@ -1,0 +1,51 @@
+Experiment 3: cross-layer steering transfer (P20-P21)
+  P20: static words' directions transfer across layers better than changing words': paired bootstrap
+       95% interval of (static - changing) mean transfer ratio above 0, in at least two of three families.
+  P21: a word's transfer ratio falls with its middle-window lap turn: Spearman rho < 0, p < 0.01,
+       in at least two of three families.
+[Qwen3-1.7B] loading Qwen/Qwen3-1.7B
+[Qwen3-1.7B] L=28; target layers [9, 14, 18]; sources {9: [5, 14, 18], 14: [5, 9, 18, 22], 18: [9, 14, 22, 26]}; mean |h| at targets 9:65.2, 14:155.9, 18:365.5
+[Qwen3-1.7B] calibration (median same-layer effect, nats): c=0.05: 0.55, c=0.1: 1.12, c=0.2: 2.40, c=0.4: 5.48, c=0.8: 9.27, c=1.6: 13.83, c=3.2: 16.95  -> c = 0.2
+[Qwen3-1.7B] 40/240 words
+[Qwen3-1.7B] 80/240 words
+[Qwen3-1.7B] 120/240 words
+[Qwen3-1.7B] 160/240 words
+[Qwen3-1.7B] 200/240 words
+[Qwen3-1.7B] 240/240 words
+  Qwen3-1.7B: 2640 of 2640 (word, target, source) cases have a same-layer effect >= 0.5 nats
+     mean transfer ratio: static 0.763 (n=120), changing 0.784 (n=120)
+     P20 paired difference (static - changing) -0.021 [-0.027, -0.014] over 120 pairs  no
+     P21 Spearman(transfer ratio, middle-window lap turn) over 240 words: rho +0.139, p 0.031  no
+     static   ratio by layer distance: 0.15:0.85  0.18:0.71  0.30:0.94  0.33:0.56   | same-layer effect 2.62 nats, random +0.02, cos(source, target) 0.44
+     changing ratio by layer distance: 0.15:0.87  0.18:0.73  0.30:0.99  0.33:0.57   | same-layer effect 2.49 nats, random +0.01, cos(source, target) 0.43
+[SmolLM2-1.7B] loading HuggingFaceTB/SmolLM2-1.7B
+[SmolLM2-1.7B] L=24; target layers [8, 12, 15]; sources {8: [5, 12, 15], 12: [5, 8, 15, 18], 15: [8, 12, 18, 22]}; mean |h| at targets 8:139.9, 12:193.8, 15:251.6
+[SmolLM2-1.7B] calibration (median same-layer effect, nats): c=0.05: 0.28, c=0.1: 0.59, c=0.2: 1.27, c=0.4: 2.94, c=0.8: 6.26, c=1.6: 12.36, c=3.2: 14.80  -> c = 0.4
+[SmolLM2-1.7B] 40/240 words
+[SmolLM2-1.7B] 80/240 words
+[SmolLM2-1.7B] 120/240 words
+[SmolLM2-1.7B] 160/240 words
+[SmolLM2-1.7B] 200/240 words
+[SmolLM2-1.7B] 240/240 words
+  SmolLM2-1.7B: 2640 of 2640 (word, target, source) cases have a same-layer effect >= 0.5 nats
+     mean transfer ratio: static 0.864 (n=120), changing 0.856 (n=120)
+     P20 paired difference (static - changing) +0.008 [+0.001, +0.015] over 120 pairs  pass
+     P21 Spearman(transfer ratio, middle-window lap turn) over 240 words: rho -0.043, p 0.51  no
+     static   ratio by layer distance: 0.13:0.95  0.17:0.82  0.26:0.98  0.30:0.77   | same-layer effect 3.07 nats, random +0.29, cos(source, target) 0.67
+     changing ratio by layer distance: 0.13:0.96  0.17:0.78  0.26:0.98  0.30:0.76   | same-layer effect 3.07 nats, random +0.28, cos(source, target) 0.64
+[OLMo-2-1B] loading allenai/OLMo-2-0425-1B
+[OLMo-2-1B] L=16; target layers [5, 8, 10]; sources {5: [3, 8, 10], 8: [3, 5, 10, 12], 10: [5, 8, 12, 14]}; mean |h| at targets 5:10.2, 8:10.5, 10:12.2
+[OLMo-2-1B] calibration (median same-layer effect, nats): c=0.05: 0.25, c=0.1: 0.53, c=0.2: 1.22, c=0.4: 2.78, c=0.8: 7.15, c=1.6: 14.42, c=3.2: 15.84  -> c = 0.4
+[OLMo-2-1B] 40/240 words
+[OLMo-2-1B] 80/240 words
+[OLMo-2-1B] 120/240 words
+[OLMo-2-1B] 160/240 words
+[OLMo-2-1B] 200/240 words
+[OLMo-2-1B] 240/240 words
+  OLMo-2-1B: 2640 of 2640 (word, target, source) cases have a same-layer effect >= 0.5 nats
+     mean transfer ratio: static 0.804 (n=120), changing 0.780 (n=120)
+     P20 paired difference (static - changing) +0.024 [+0.018, +0.030] over 120 pairs  pass
+     P21 Spearman(transfer ratio, middle-window lap turn) over 240 words: rho -0.195, p 0.0024  pass
+     static   ratio by layer distance: 0.13:0.90  0.20:0.82  0.27:0.82  0.33:0.66   | same-layer effect 3.33 nats, random +0.27, cos(source, target) 0.66
+     changing ratio by layer distance: 0.13:0.89  0.20:0.78  0.27:0.83  0.33:0.60   | same-layer effect 3.12 nats, random +0.24, cos(source, target) 0.61
+  P20 HOLDS (2)   P21 DOES NOT HOLD (1)
