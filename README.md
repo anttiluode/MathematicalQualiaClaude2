@@ -197,6 +197,7 @@ Needs `scikit-learn`, `nltk` (+ `nltk.download('wordnet')`), `wordfreq`.
 
   Profile agreement across models: r = 0.76 (Qwen–Smol), 0.61 (Smol–OLMo), 0.55 (Qwen–OLMo). Mental nouns (noun.cognition) are near zero: −0.28 / −0.02 / −0.01.
 * **So "things stay put" survives in its most literal form:** physical things (food, objects, substances, artifacts) turn least in all three models. What turns most is not "mental" words but **verbs** — words that relate other words — including physical verbs (contact, creation). That is close to the very first framing (things vs operations), but here it is a **descriptive** finding, not a pre-registered one, and verbs vs nouns is a part-of-speech difference that this design does not separate from meaning.
+* **Not polysemy** (post-hoc, Dec 7, after a Reddit question): verbs have more WordNet senses than concrete nouns (median 5 vs 4), but a word's residual turn is unrelated to its number of senses (r = −0.04 / −0.02 / −0.05), and the verb-minus-concrete-noun gap is unchanged with sense count controlled (+0.56 → +0.58, +0.63 → +0.69, +0.40 → +0.40 SD; Qwen3 / SmolLM2 / OLMo-2).
 * **Pronouns** (descriptive; single tokens, not a test): most turn strongly in all three — *our* +3.9 / +6.3 / +7.1, *myself* +1.4 / +1.7 / +1.9, *him* +2.0 / +3.6 / +1.7. Self and other turn alike; nothing here singles out the self.
 
 ## Experiment 2a: the large-vocabulary test (P13–P15), pre-registered Dec 6, before the run
