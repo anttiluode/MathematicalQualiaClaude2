@@ -85,6 +85,24 @@ What the rule assumed, though, was that a failure would mean the lens sees menta
 * **Model or lens:** undecided. The specific lens mechanism (mental words poorly represented) is contradicted by the audit; the effect survives every single control, but not all five together at this sample size.
 * **The decisive next test is power, not new ideas:** the same analysis over **thousands of words** with a **published concreteness scale** instead of my hand-picked lists. The broad lens already gives every one of ~4,000 words a lap turn, reliability and gain (`words_mid.csv`), so most of it needs no GPU; only the ρ_τ / ρ_c audit for more words does. To be pre-registered before it runs.
 
+## Experiment 3: does a static word's direction still work at another layer? (P20–P21), pre-registered Dec 7, before the run
+
+A Reddit reader asked what the practical difference between static and changing words is. The practical claim would be: **a static word's direction can be found at one layer and used at others; a changing word's cannot.** That is causal, and nothing so far was causal. `steer_transfer.py` tests it.
+
+* **Steering.** Add a word's unit J-lens direction (scaled to a fixed fraction c of the residual norm) at the last position of 16 held-out WikiText snippets, at one target layer, and measure how much more likely the model becomes to say that word next (Δ log p, nats).
+* **Transfer ratio.** The effect of the direction taken from a *different* layer, divided by the effect of the target layer's own direction. 1 = works as well anywhere; 0 = does nothing. Targets at 35 / 50 / 65% depth; sources ±0.15 and ±0.30 depth away. A random direction of the same size is the control. A ratio counts only where the same-layer effect is at least 0.5 nats.
+* **Words** (`runs/steer_groups.json`, fixed in the cloud before any run by `make_steer_groups.py`): **120 frequency-matched pairs** of a concrete noun (static, e.g. *house, water, car*) and a verb (changing, e.g. *say, help, put*), single tokens in all three models, WordNet labels. 20 more words are used **only** to choose c (median same-layer effect closest to 3 nats).
+
+**Predictions:**
+
+* **P20.** Static words' directions transfer better: paired bootstrap 95% interval of (static − changing) mean transfer ratio **above 0 in at least two of three families**.
+* **P21.** Across all tested words, the transfer ratio **falls with the word's middle-window lap turn** (Spearman ρ < 0, p < 0.01) in at least two of three families — this ties the geometric measure to a causal one.
+* Descriptive: transfer by layer distance, same-layer effect sizes, random-direction effects, cosine between source and target directions.
+
+```
+python steer_transfer.py      # all three models, on the RTX 3060; writes runs/<model>/steer.csv and runs/steer_transfer.txt
+```
+
 ## Results of experiment 2c (Dec 6): a word can be recognised in another model by how it moves
 
 **P18 holds (6 of 6) and P19 holds (6 of 6).** Top-1 identification among 2,758 words, random = 0.036%:
@@ -267,6 +285,7 @@ python swap.py --jlens runs/Qwen3-1.7B/jlens_Qwen3-1.7B_broad_n32.pt
 |---|---|
 | `broadlens.py` | Broad J-lens per model (WikiText-103, two halves, checkpointed), split-half reliability, depth sweeps on full and half lenses. |
 | `residual_check.py` | Post-hoc: identification from the part of each change that the current position does not predict. |
+| `steer_transfer.py`, `make_steer_groups.py` | Experiment 3: cross-layer steering transfer, static vs changing words (P20–P21). |
 | `identify.py` | Experiment 2c: exact-word identification across models from position, change, change shape (P18–P19). |
 | `fingerprints.py` | Experiment 2b: per-word relational fingerprints across depth (anchor cosines), P16–P17; `extract` needs the cached lenses, `analyze` runs anywhere. |
 | `supersense.py` | Experiment 2a: WordNet-supersense groups, real frequencies, held-out words; P13–P15 from `words_mid.csv` (no GPU). |

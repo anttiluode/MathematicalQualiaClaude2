@@ -1,0 +1,750 @@
+{
+ "pairs": [
+  {
+   "changing": "say",
+   "static": "house",
+   "zipf_changing": 5.89,
+   "zipf_static": 5.71
+  },
+  {
+   "changing": "help",
+   "static": "water",
+   "zipf_changing": 5.75,
+   "zipf_static": 5.52
+  },
+  {
+   "changing": "give",
+   "static": "head",
+   "zipf_changing": 5.71,
+   "zipf_static": 5.51
+  },
+  {
+   "changing": "put",
+   "static": "car",
+   "zipf_changing": 5.66,
+   "zipf_static": 5.45
+  },
+  {
+   "changing": "please",
+   "static": "hand",
+   "zipf_changing": 5.66,
+   "zipf_static": 5.41
+  },
+  {
+   "changing": "care",
+   "static": "office",
+   "zipf_changing": 5.56,
+   "zipf_static": 5.4
+  },
+  {
+   "changing": "start",
+   "static": "body",
+   "zipf_changing": 5.56,
+   "zipf_static": 5.4
+  },
+  {
+   "changing": "live",
+   "static": "room",
+   "zipf_changing": 5.54,
+   "zipf_static": 5.39
+  },
+  {
+   "changing": "read",
+   "static": "phone",
+   "zipf_changing": 5.54,
+   "zipf_static": 5.3
+  },
+  {
+   "changing": "told",
+   "static": "building",
+   "zipf_changing": 5.54,
+   "zipf_static": 5.29
+  },
+  {
+   "changing": "tell",
+   "static": "art",
+   "zipf_changing": 5.53,
+   "zipf_static": 5.29
+  },
+  {
+   "changing": "believe",
+   "static": "street",
+   "zipf_changing": 5.51,
+   "zipf_static": 5.28
+  },
+  {
+   "changing": "says",
+   "static": "road",
+   "zipf_changing": 5.49,
+   "zipf_static": 5.24
+  },
+  {
+   "changing": "pay",
+   "static": "ground",
+   "zipf_changing": 5.4,
+   "zipf_static": 5.15
+  },
+  {
+   "changing": "wait",
+   "static": "blood",
+   "zipf_changing": 5.35,
+   "zipf_static": 5.1
+  },
+  {
+   "changing": "move",
+   "static": "dog",
+   "zipf_changing": 5.35,
+   "zipf_static": 5.1
+  },
+  {
+   "changing": "report",
+   "static": "hair",
+   "zipf_changing": 5.32,
+   "zipf_static": 5.08
+  },
+  {
+   "changing": "turn",
+   "static": "door",
+   "zipf_changing": 5.32,
+   "zipf_static": 5.08
+  },
+  {
+   "changing": "buy",
+   "static": "bed",
+   "zipf_changing": 5.32,
+   "zipf_static": 5.07
+  },
+  {
+   "changing": "asked",
+   "static": "hospital",
+   "zipf_changing": 5.3,
+   "zipf_static": 5.07
+  },
+  {
+   "changing": "talking",
+   "static": "sea",
+   "zipf_changing": 5.29,
+   "zipf_static": 5.06
+  },
+  {
+   "changing": "seems",
+   "static": "earth",
+   "zipf_changing": 5.24,
+   "zipf_static": 5.06
+  },
+  {
+   "changing": "fight",
+   "static": "internet",
+   "zipf_changing": 5.23,
+   "zipf_static": 5.06
+  },
+  {
+   "changing": "hear",
+   "static": "wall",
+   "zipf_changing": 5.23,
+   "zipf_static": 5.04
+  },
+  {
+   "changing": "include",
+   "static": "box",
+   "zipf_changing": 5.21,
+   "zipf_static": 5.04
+  },
+  {
+   "changing": "happened",
+   "static": "ball",
+   "zipf_changing": 5.2,
+   "zipf_static": 5.04
+  },
+  {
+   "changing": "knew",
+   "static": "river",
+   "zipf_changing": 5.2,
+   "zipf_static": 5.03
+  },
+  {
+   "changing": "happen",
+   "static": "eye",
+   "zipf_changing": 5.19,
+   "zipf_static": 5.02
+  },
+  {
+   "changing": "wish",
+   "static": "station",
+   "zipf_changing": 5.18,
+   "zipf_static": 5.01
+  },
+  {
+   "changing": "guess",
+   "static": "island",
+   "zipf_changing": 5.17,
+   "zipf_static": 5.01
+  },
+  {
+   "changing": "learn",
+   "static": "computer",
+   "zipf_changing": 5.17,
+   "zipf_static": 4.97
+  },
+  {
+   "changing": "press",
+   "static": "photo",
+   "zipf_changing": 5.16,
+   "zipf_static": 4.97
+  },
+  {
+   "changing": "provide",
+   "static": "sun",
+   "zipf_changing": 5.15,
+   "zipf_static": 4.97
+  },
+  {
+   "changing": "became",
+   "static": "gun",
+   "zipf_changing": 5.15,
+   "zipf_static": 4.96
+  },
+  {
+   "changing": "save",
+   "static": "product",
+   "zipf_changing": 5.14,
+   "zipf_static": 4.95
+  },
+  {
+   "changing": "eat",
+   "static": "floor",
+   "zipf_changing": 5.13,
+   "zipf_static": 4.94
+  },
+  {
+   "changing": "send",
+   "static": "ship",
+   "zipf_changing": 5.11,
+   "zipf_static": 4.93
+  },
+  {
+   "changing": "vote",
+   "static": "machine",
+   "zipf_changing": 5.11,
+   "zipf_static": 4.9
+  },
+  {
+   "changing": "enjoy",
+   "static": "cars",
+   "zipf_changing": 5.09,
+   "zipf_static": 4.89
+  },
+  {
+   "changing": "decided",
+   "static": "equipment",
+   "zipf_changing": 5.09,
+   "zipf_static": 4.88
+  },
+  {
+   "changing": "kill",
+   "static": "coast",
+   "zipf_changing": 5.09,
+   "zipf_static": 4.87
+  },
+  {
+   "changing": "seem",
+   "static": "camera",
+   "zipf_changing": 5.08,
+   "zipf_static": 4.87
+  },
+  {
+   "changing": "walk",
+   "static": "cell",
+   "zipf_changing": 5.08,
+   "zipf_static": 4.87
+  },
+  {
+   "changing": "lose",
+   "static": "library",
+   "zipf_changing": 5.08,
+   "zipf_static": 4.86
+  },
+  {
+   "changing": "increase",
+   "static": "coffee",
+   "zipf_changing": 5.08,
+   "zipf_static": 4.86
+  },
+  {
+   "changing": "continue",
+   "static": "screen",
+   "zipf_changing": 5.08,
+   "zipf_static": 4.85
+  },
+  {
+   "changing": "knows",
+   "static": "tree",
+   "zipf_changing": 5.07,
+   "zipf_static": 4.85
+  },
+  {
+   "changing": "die",
+   "static": "engine",
+   "zipf_changing": 5.07,
+   "zipf_static": 4.84
+  },
+  {
+   "changing": "listen",
+   "static": "surface",
+   "zipf_changing": 5.06,
+   "zipf_static": 4.83
+  },
+  {
+   "changing": "forget",
+   "static": "bus",
+   "zipf_changing": 5.06,
+   "zipf_static": 4.83
+  },
+  {
+   "changing": "base",
+   "static": "mouth",
+   "zipf_changing": 5.05,
+   "zipf_static": 4.83
+  },
+  {
+   "changing": "offer",
+   "static": "photos",
+   "zipf_changing": 5.05,
+   "zipf_static": 4.83
+  },
+  {
+   "changing": "sleep",
+   "static": "arms",
+   "zipf_changing": 5.05,
+   "zipf_static": 4.82
+  },
+  {
+   "changing": "created",
+   "static": "metal",
+   "zipf_changing": 5.05,
+   "zipf_static": 4.82
+  },
+  {
+   "changing": "wrote",
+   "static": "window",
+   "zipf_changing": 5.04,
+   "zipf_static": 4.8
+  },
+  {
+   "changing": "build",
+   "static": "prison",
+   "zipf_changing": 5.04,
+   "zipf_static": 4.8
+  },
+  {
+   "changing": "speak",
+   "static": "cat",
+   "zipf_changing": 5.03,
+   "zipf_static": 4.78
+  },
+  {
+   "changing": "create",
+   "static": "housing",
+   "zipf_changing": 5.02,
+   "zipf_static": 4.77
+  },
+  {
+   "changing": "expect",
+   "static": "apple",
+   "zipf_changing": 5.01,
+   "zipf_static": 4.76
+  },
+  {
+   "changing": "join",
+   "static": "cells",
+   "zipf_changing": 5.0,
+   "zipf_static": 4.75
+  },
+  {
+   "changing": "loved",
+   "static": "farm",
+   "zipf_changing": 5.0,
+   "zipf_static": 4.75
+  },
+  {
+   "changing": "consider",
+   "static": "iron",
+   "zipf_changing": 4.99,
+   "zipf_static": 4.74
+  },
+  {
+   "changing": "sell",
+   "static": "arm",
+   "zipf_changing": 4.98,
+   "zipf_static": 4.73
+  },
+  {
+   "changing": "agree",
+   "static": "mountain",
+   "zipf_changing": 4.97,
+   "zipf_static": 4.73
+  },
+  {
+   "changing": "spend",
+   "static": "steps",
+   "zipf_changing": 4.97,
+   "zipf_static": 4.73
+  },
+  {
+   "changing": "happens",
+   "static": "sky",
+   "zipf_changing": 4.96,
+   "zipf_static": 4.72
+  },
+  {
+   "changing": "designed",
+   "static": "steel",
+   "zipf_changing": 4.96,
+   "zipf_static": 4.71
+  },
+  {
+   "changing": "judge",
+   "static": "moon",
+   "zipf_changing": 4.95,
+   "zipf_static": 4.7
+  },
+  {
+   "changing": "reach",
+   "static": "ben",
+   "zipf_changing": 4.94,
+   "zipf_static": 4.69
+  },
+  {
+   "changing": "imagine",
+   "static": "chair",
+   "zipf_changing": 4.92,
+   "zipf_static": 4.69
+  },
+  {
+   "changing": "protect",
+   "static": "planet",
+   "zipf_changing": 4.92,
+   "zipf_static": 4.68
+  },
+  {
+   "changing": "wear",
+   "static": "platform",
+   "zipf_changing": 4.92,
+   "zipf_static": 4.67
+  },
+  {
+   "changing": "grow",
+   "static": "device",
+   "zipf_changing": 4.9,
+   "zipf_static": 4.67
+  },
+  {
+   "changing": "notice",
+   "static": "max",
+   "zipf_changing": 4.9,
+   "zipf_static": 4.66
+  },
+  {
+   "changing": "sit",
+   "static": "milk",
+   "zipf_changing": 4.9,
+   "zipf_static": 4.66
+  },
+  {
+   "changing": "explain",
+   "static": "leg",
+   "zipf_changing": 4.89,
+   "zipf_static": 4.66
+  },
+  {
+   "changing": "associated",
+   "static": "aircraft",
+   "zipf_changing": 4.89,
+   "zipf_static": 4.64
+  },
+  {
+   "changing": "challenge",
+   "static": "bird",
+   "zipf_changing": 4.88,
+   "zipf_static": 4.63
+  },
+  {
+   "changing": "lived",
+   "static": "neck",
+   "zipf_changing": 4.88,
+   "zipf_static": 4.63
+  },
+  {
+   "changing": "avoid",
+   "static": "meat",
+   "zipf_changing": 4.87,
+   "zipf_static": 4.63
+  },
+  {
+   "changing": "ride",
+   "static": "alcohol",
+   "zipf_changing": 4.85,
+   "zipf_static": 4.61
+  },
+  {
+   "changing": "worry",
+   "static": "humans",
+   "zipf_changing": 4.84,
+   "zipf_static": 4.61
+  },
+  {
+   "changing": "throw",
+   "static": "flag",
+   "zipf_changing": 4.83,
+   "zipf_static": 4.58
+  },
+  {
+   "changing": "push",
+   "static": "fruit",
+   "zipf_changing": 4.82,
+   "zipf_static": 4.57
+  },
+  {
+   "changing": "pull",
+   "static": "tank",
+   "zipf_changing": 4.82,
+   "zipf_static": 4.57
+  },
+  {
+   "changing": "gain",
+   "static": "button",
+   "zipf_changing": 4.81,
+   "zipf_static": 4.56
+  },
+  {
+   "changing": "improve",
+   "static": "carbon",
+   "zipf_changing": 4.79,
+   "zipf_static": 4.55
+  },
+  {
+   "changing": "continues",
+   "static": "plate",
+   "zipf_changing": 4.79,
+   "zipf_static": 4.55
+  },
+  {
+   "changing": "produce",
+   "static": "motor",
+   "zipf_changing": 4.78,
+   "zipf_static": 4.53
+  },
+  {
+   "changing": "require",
+   "static": "protein",
+   "zipf_changing": 4.78,
+   "zipf_static": 4.53
+  },
+  {
+   "changing": "managed",
+   "static": "cap",
+   "zipf_changing": 4.76,
+   "zipf_static": 4.51
+  },
+  {
+   "changing": "fly",
+   "static": "bread",
+   "zipf_changing": 4.75,
+   "zipf_static": 4.5
+  },
+  {
+   "changing": "stated",
+   "static": "coal",
+   "zipf_changing": 4.74,
+   "zipf_static": 4.49
+  },
+  {
+   "changing": "remove",
+   "static": "egg",
+   "zipf_changing": 4.71,
+   "zipf_static": 4.46
+  },
+  {
+   "changing": "ensure",
+   "static": "networks",
+   "zipf_changing": 4.7,
+   "zipf_static": 4.45
+  },
+  {
+   "changing": "grew",
+   "static": "mac",
+   "zipf_changing": 4.69,
+   "zipf_static": 4.45
+  },
+  {
+   "changing": "jump",
+   "static": "fort",
+   "zipf_changing": 4.69,
+   "zipf_static": 4.45
+  },
+  {
+   "changing": "creating",
+   "static": "acid",
+   "zipf_changing": 4.69,
+   "zipf_static": 4.45
+  },
+  {
+   "changing": "update",
+   "static": "sand",
+   "zipf_changing": 4.69,
+   "zipf_static": 4.44
+  },
+  {
+   "changing": "contains",
+   "static": "concrete",
+   "zipf_changing": 4.68,
+   "zipf_static": 4.44
+  },
+  {
+   "changing": "suggested",
+   "static": "bath",
+   "zipf_changing": 4.68,
+   "zipf_static": 4.44
+  },
+  {
+   "changing": "download",
+   "static": "ear",
+   "zipf_changing": 4.68,
+   "zipf_static": 4.43
+  },
+  {
+   "changing": "teach",
+   "static": "lab",
+   "zipf_changing": 4.67,
+   "zipf_static": 4.42
+  },
+  {
+   "changing": "feed",
+   "static": "flower",
+   "zipf_changing": 4.67,
+   "zipf_static": 4.42
+  },
+  {
+   "changing": "revealed",
+   "static": "butter",
+   "zipf_changing": 4.65,
+   "zipf_static": 4.4
+  },
+  {
+   "changing": "funding",
+   "static": "pen",
+   "zipf_changing": 4.63,
+   "zipf_static": 4.38
+  },
+  {
+   "changing": "remained",
+   "static": "seed",
+   "zipf_changing": 4.62,
+   "zipf_static": 4.37
+  },
+  {
+   "changing": "recommend",
+   "static": "coat",
+   "zipf_changing": 4.61,
+   "zipf_static": 4.36
+  },
+  {
+   "changing": "recommended",
+   "static": "instrument",
+   "zipf_changing": 4.5,
+   "zipf_static": 4.26
+  },
+  {
+   "changing": "rid",
+   "static": "des",
+   "zipf_changing": 4.5,
+   "zipf_static": 4.25
+  },
+  {
+   "changing": "suggests",
+   "static": "robot",
+   "zipf_changing": 4.49,
+   "zipf_static": 4.24
+  },
+  {
+   "changing": "exists",
+   "static": "shoe",
+   "zipf_changing": 4.48,
+   "zipf_static": 4.24
+  },
+  {
+   "changing": "earn",
+   "static": "photograph",
+   "zipf_changing": 4.48,
+   "zipf_static": 4.23
+  },
+  {
+   "changing": "resulting",
+   "static": "pub",
+   "zipf_changing": 4.48,
+   "zipf_static": 4.23
+  },
+  {
+   "changing": "containing",
+   "static": "corn",
+   "zipf_changing": 4.43,
+   "zipf_static": 4.19
+  },
+  {
+   "changing": "assist",
+   "static": "pie",
+   "zipf_changing": 4.42,
+   "zipf_static": 4.19
+  },
+  {
+   "changing": "solve",
+   "static": "grid",
+   "zipf_changing": 4.42,
+   "zipf_static": 4.18
+  },
+  {
+   "changing": "installed",
+   "static": "icon",
+   "zipf_changing": 4.4,
+   "zipf_static": 4.16
+  },
+  {
+   "changing": "reflect",
+   "static": "organ",
+   "zipf_changing": 4.39,
+   "zipf_static": 4.14
+  },
+  {
+   "changing": "monitor",
+   "static": "disc",
+   "zipf_changing": 4.37,
+   "zipf_static": 4.13
+  }
+ ],
+ "calibration": {
+  "static": [
+   "viol",
+   "pot",
+   "horse",
+   "wire",
+   "gar",
+   "ice",
+   "sugar",
+   "drug",
+   "tube",
+   "diet"
+  ],
+  "changing": [
+   "let",
+   "see",
+   "spin",
+   "adjust",
+   "choose",
+   "indicate",
+   "express",
+   "contain",
+   "afford",
+   "opt"
+  ]
+ }
+}
