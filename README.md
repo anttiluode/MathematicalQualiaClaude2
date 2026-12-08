@@ -10,6 +10,8 @@ Why the last clause (added Dec 6, after Ostrow, Qian, Liu & Fiete, *A Mathematic
 
 Continued from [MathematicalQualiaClaude](https://github.com/anttiluode/MathematicalQualiaClaude), where the full ledger of Dec 5–6 2026 lives, failures included. Antti Luode with Claude (Opus 5.5); Sol, Astra and Neon reviewing.
 
+> **Dec 8 2026:** P18/P19 (words recognised across models by how they move) carry a correction; see experiment 2c below.
+
 ## Where it stands (carried over)
 
 The measurement: each word's J-lens direction (Gurnee et al. 2026) in three bands of layers; fit the best rotation between bands around a closed loop; a word's **lap turn** is how far it comes back turned. AUC 0.5 = no difference between two word groups.
@@ -157,6 +159,20 @@ python steer_transfer.py      # all three models, on the RTX 3060; writes runs/<
 ```
 
 ## Results of experiment 2c (Dec 6): a word can be recognised in another model by how it moves
+
+> **Correction, Dec 8 2026** (from [OffsetResolvedJspaceLens](https://github.com/anttiluode/OffsetResolvedJspaceLens#results-dec-8-2026), P33).
+> P18 and P19 still hold as measured: the offset-resolved lens reproduces them (change shape, mean top-1 16.5% there vs
+> 19.0% here; one depth 93.4% vs 93.7%). But change-shape identification turns out not to need any word-specific
+> movement. A fake journey in which every word is just **two fixed directions** (its "now" and "later" lens
+> directions) blended by **one depth schedule shared by all words** identifies the word in another model *better* than the real
+> journey: 47.2% vs 16.5% top-1, mean of the six pairs. That fake journey fits the real vectors poorly (it loses to simple
+> interpolation between neighbouring depths by 0.15-0.18 mean cosine), so it isn't capturing the real motion. Its "change shape"
+> is static geometry in disguise, and static geometry identifies words at about 93%.
+> So P18/P19 show that the three models share a word geometry and a depth schedule. They are **not**, by themselves,
+> evidence that each word does its own computation across depth. The post-hoc residual check below does not rule this
+> out either: a two-fixed-direction journey also produces steps that a word's current position does not fully predict
+> (not yet run on the fake journeys). Whether individual words compute across depth is open; the test that can answer
+> it is the same word followed through two matched scenes.
 
 **P18 holds (6 of 6) and P19 holds (6 of 6).** Top-1 identification among 2,758 words, random = 0.036%:
 
